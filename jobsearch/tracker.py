@@ -347,7 +347,7 @@ class FieldChange:
 def parse_pay_range(text: str) -> tuple[int, int]:
     """Read "200000-275000", "$200K - $275K" or a single figure as (min, max)."""
     cleaned = text.replace("$", "").replace(",", "").replace(" ", "").lower()
-    parts = re.split(r"[-–—]|to", cleaned)
+    parts = re.split(r"[-\u2013\u2014]|to", cleaned)
     usage = f"pay {text!r}: give a yearly figure or range, like 200000-275000 or 200k-275k"
     if not 1 <= len(parts) <= 2 or not all(parts):
         raise TrackerError(usage)

@@ -8,8 +8,9 @@ from jobsearch.cli import main
 
 
 def track_one(capsys) -> int:
-    assert main(["track", "--company", "Initech", "--title", "Data Engineer",
-                 "--url", "https://x.example.com/1", "--status", "applied", "--json"]) == 0  # fmt: skip
+    args = ["track", "--company", "Initech", "--title", "Data Engineer",
+            "--url", "https://x.example.com/1", "--status", "applied", "--json"]  # fmt: skip
+    assert main(args) == 0
     return json.loads(capsys.readouterr().out)["application_id"]
 
 
@@ -110,7 +111,7 @@ def test_a_new_title_updates_the_matching_key(conn, clock):
     ("text", "expected"),
     [
         ("200000-275000", (200000, 275000)),
-        ("$200,000 – $275,000", (200000, 275000)),
+        ("$200,000 \u2013 $275,000", (200000, 275000)),
         ("200k-275k", (200000, 275000)),
         ("270000", (270000, 270000)),
         ("182.75k to 265k", (182750, 265000)),
