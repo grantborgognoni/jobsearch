@@ -378,3 +378,30 @@ def test_command_checks_its_arguments(tmp_path, monkeypatch, capsys, args, messa
     (tmp_path / "resume.md").write_text("# A\n")
     assert main(["render-resume", *args]) == 1
     assert message in capsys.readouterr().err
+
+
+def test_command_uses_the_workspace_stylesheet(workspace, monkeypatch):
+    monkeypatch.setattr(resume, "find_browser", lambda: None)
+    (workspace.profile_dir / "resume.css").write_text("body { font-size: 9.8pt; }")
+    (workspace.root / "resume.md").write_text("# A\n")
+    assert main(["render-resume", "resume.md", "--out", "r.pdf"]) == 0
+    assert "font-size: 9.8pt;" in (workspace.root / "r.html").read_text()
+
+
+def test_command_css_flag_overrides_the_workspace_stylesheet(workspace, monkeypatch):
+    monkeypatch.setattr(resume, "find_browser", lambda: None)
+    (workspace.profile_dir / "resume.css").write_text("body { font-size: 9.8pt; }")
+    (workspace.root / "other.css").write_text("body { color: red; }")
+    (workspace.root / "resume.md").write_text("# A\n")
+    assert main(["render-resume", "resume.md", "--out", "r.pdf", "--css", "other.css"]) == 0
+    page = (workspace.root / "r.html").read_text()
+    assert "color: red;" in page
+    assert "9.8pt" not in page
+
+
+def test_command_checks_the_workspace_stylesheet_too(workspace, monkeypatch, capsys):
+    monkeypatch.setattr(resume, "find_browser", lambda: None)
+    (workspace.profile_dir / "resume.css").write_text(EVIL_CSS)
+    (workspace.root / "resume.md").write_text("# A\n")
+    assert main(["render-resume", "resume.md", "--out", "r.pdf"]) == 1
+    assert "contains </style" in capsys.readouterr().err

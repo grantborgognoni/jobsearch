@@ -199,4 +199,4 @@ The browser is the first found of:
 
 With no browser, the command writes the HTML and tells you to open it and print it to PDF with headers and footers off.
 
-The paper defaults to Letter in the US and Canada and A4 elsewhere, from `location.country`. The stylesheet is one column of plain text in standard fonts, with no tables, icons or generated text, so applicant tracking systems read it as written. `--css` replaces it with your own.
+The paper defaults to Letter in the US and Canada and A4 elsewhere, from `location.country`. The stylesheet is one column of plain text in standard fonts, with no tables, icons or generated text, so applicant tracking systems read it as written. To use your own, such as one with smaller type that keeps a long resume on one page, save it as `profile/resume.css`: every render uses it. `--css` picks a different file for one render.

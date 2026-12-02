@@ -89,6 +89,15 @@ def _default_paper() -> str:
     return "letter" if location.country_code(country) in ("US", "CA") else "a4"
 
 
+def _workspace_css() -> Path | None:
+    """The workspace's own stylesheet, `profile/resume.css`, when it has one."""
+    try:
+        path = find_workspace().profile_dir / "resume.css"
+    except WorkspaceError:
+        return None
+    return path if path.is_file() else None
+
+
 def cmd_render_resume(args: argparse.Namespace) -> int:
     source = Path(args.resume)
     if not source.is_file():
@@ -96,16 +105,17 @@ def cmd_render_resume(args: argparse.Namespace) -> int:
     out = Path(args.out)
     if out.suffix.lower() != ".pdf":
         raise CommandError("--out must be a .pdf file")
+    css_path = Path(args.css) if args.css else _workspace_css()
     css = None
-    if args.css:
+    if css_path:
         try:
-            css = Path(args.css).read_text(encoding="utf-8")
+            css = css_path.read_text(encoding="utf-8")
         except FileNotFoundError:
-            raise CommandError(f"{args.css} doesn't exist") from None
+            raise CommandError(f"{css_path} doesn't exist") from None
         # The page is printed from a file: URL, so markup slipped in after the
         # stylesheet could pull other local files into the PDF.
         if "</style" in css.lower():
-            raise CommandError(f"{args.css} contains </style, which a stylesheet never needs")
+            raise CommandError(f"{css_path} contains </style, which a stylesheet never needs")
     try:
         done = resume.render(
             source,
@@ -160,4 +170,7 @@ def register(command) -> None:
     p.add_argument("resume", help="the resume in Markdown")
     p.add_argument("--out", required=True, help="the PDF to write; the HTML goes next to it")
     p.add_argument("--paper", choices=tuple(resume.PAPER), help="default: from your country")
-    p.add_argument("--css", help="a stylesheet to use instead of the plugin's")
+    p.add_argument(
+        "--css",
+        help="a stylesheet to use instead of the plugin's (default: profile/resume.css, if any)",
+    )
