@@ -320,9 +320,6 @@ def rejudge(conn: sqlite3.Connection, root: Path, prefs: Prefs) -> Report:
     return report
 
 
-# --- Recording and reporting -----------------------------------------------------
-
-
 def _record(
     conn: sqlite3.Connection, root: Path, job: Job, clock: tracker.Clock
 ) -> tuple[tracker.Recorded, str]:
@@ -462,9 +459,6 @@ def _locations_to_check(shortlist: list[Shortlisted], kept: list[filters.Kept]) 
         )
         group["role_ids"].append(item.role_id)
     return list(groups.values())
-
-
-# --- Roles held back between searches --------------------------------------------
 
 
 class PendingError(JobsearchError):

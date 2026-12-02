@@ -37,9 +37,6 @@ def knowing(*facts):
     return found
 
 
-# --- Checking facts -------------------------------------------------------------
-
-
 def test_a_metro_fills_in_its_state_and_country():
     fact = check_place("Smallville", metro="Austin")
     assert (fact.countries, fact.region, fact.metro) == (("US",), "TX", "Austin")
@@ -106,9 +103,6 @@ def test_remote_scope_needs_countries_or_anywhere():
         check_remote("Initech")
 
 
-# --- The file -----------------------------------------------------------------------
-
-
 def test_the_file_round_trips_and_a_new_answer_replaces_the_old(tmp_path):
     found = knowing(
         check_place("Smallville", given="TX", metro="Austin"),
@@ -151,9 +145,6 @@ def test_the_header_explains_the_file():
     text = learned.to_text(knowing(check_remote("Initech", anywhere=True)))
     assert text.startswith("# Facts Claude recorded")
     assert tomllib.loads(text) == {"remote": [{"company": "Initech", "anywhere": True}]}
-
-
-# --- Reading learned places like the tables ---------------------------------------------
 
 
 def test_an_unknown_town_is_uncertain_with_its_name_and_state():

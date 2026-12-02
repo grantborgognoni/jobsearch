@@ -83,9 +83,6 @@ def run(db, workspace, app_id, client, **kwargs):
     return prepare(db, workspace.root, app_id, client, today="2026-12-01", **kwargs)
 
 
-# --- Greenhouse questions ---------------------------------------------------------------
-
-
 def test_parse_greenhouse_keeps_label_required_type_and_options():
     found = questions.parse_greenhouse(GREENHOUSE)
     by_label = {q.label: q for q in found}
@@ -113,9 +110,6 @@ def test_parse_greenhouse_keeps_label_required_type_and_options():
 @pytest.mark.parametrize("payload", [None, [], {"questions": "nope"}, {"questions": [{}]}])
 def test_parse_greenhouse_tolerates_odd_payloads(payload):
     assert questions.parse_greenhouse(payload) == []
-
-
-# --- Finding the board posting -----------------------------------------------------------
 
 
 @pytest.mark.parametrize(
@@ -189,9 +183,6 @@ def test_apply_links():
     assert questions.apply_link(lever) == f"https://jobs.eu.lever.co/globex/{LEVER_ID}/apply"
     ashby = questions.BoardRef("ashby", "hooli", ASHBY_ID, "u")
     assert questions.apply_link(ashby) == f"https://jobs.ashbyhq.com/hooli/{ASHBY_ID}/application"
-
-
-# --- prepare ----------------------------------------------------------------------------
 
 
 def test_folder_name():
@@ -361,9 +352,6 @@ def test_a_failed_refresh_keeps_the_old_questions(workspace, db, greenhouse_app)
 def test_prepare_an_unknown_application(workspace, db):
     with pytest.raises(PrepareError, match="no application 9"):
         run(db, workspace, 9, FakeClient())
-
-
-# --- The command --------------------------------------------------------------------------
 
 
 def test_command_prints_json(workspace, db, greenhouse_app, monkeypatch, capsys):

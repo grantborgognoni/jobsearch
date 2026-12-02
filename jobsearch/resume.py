@@ -28,7 +28,6 @@ from pathlib import Path
 TEMPLATES = Path(__file__).resolve().parent.parent / "templates" / "resume"
 PAPER = {"letter": "Letter", "a4": "A4"}
 
-# --- Markdown to HTML --------------------------------------------------------------
 
 _HEADING = re.compile(r"^(#{1,4})\s+(.*?)(?:\s+#+)?\s*$")
 _BULLET = re.compile(r"^(\s*)[-*+]\s+(.*)$")
@@ -161,8 +160,6 @@ def render_html(text: str, *, css: str | None = None, paper: str = "letter") -> 
     )
 
 
-# --- Finding a browser -------------------------------------------------------------
-
 BROWSER_ENV = "JOBSEARCH_BROWSER"
 
 _MAC_APPS = (
@@ -227,9 +224,6 @@ def find_browser(
         if exists(path):
             return path
     return None
-
-
-# --- Printing and counting pages ---------------------------------------------------
 
 
 class PrintError(Exception):

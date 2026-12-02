@@ -30,8 +30,6 @@ from pathlib import Path
 
 from jobsearch.profile import FACT_FILES, FILES, strip_comments
 
-# --- What a number is ------------------------------------------------------------
-
 
 @dataclass(frozen=True)
 class Number:
@@ -286,8 +284,6 @@ def extract(text: str, *, source: str = "") -> tuple[list[Number], list[Ignored]
     return numbers, ignored
 
 
-# --- Matching --------------------------------------------------------------------
-
 # Rounding steps: every power of ten, and 5 and 25 times one. Steps of 1 and 2
 # alone aren't rounding for whole numbers: 3 users is never "2 users".
 # A rounded number also stays within a quarter of the fact, so "10K+" traces to
@@ -363,9 +359,6 @@ def closest(claim: Number, facts: list[Number], limit: int = 3) -> list[Number]:
         if len(picked) == limit:
             break
     return picked
-
-
-# --- The check -------------------------------------------------------------------
 
 
 @dataclass

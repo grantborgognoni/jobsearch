@@ -715,8 +715,6 @@ def test_a_browser_check_is_not_retried(tmp_path):
     assert len(transport.requests) == 1
 
 
-# --- Public https hosts only ----------------------------------------------------------
-
 PUBLIC = "151.101.1.1"
 
 

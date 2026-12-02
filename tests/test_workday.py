@@ -56,9 +56,6 @@ class FakeClient:
         return self.details.get(url, {"jobPostingInfo": {"jobDescription": "<p>Details.</p>"}})
 
 
-# --- The adapter's shape ----------------------------------------------------------
-
-
 def test_workday_is_registered_and_paged():
     assert ADAPTERS["workday"] is ADAPTER
     assert ADAPTER.paged
@@ -87,9 +84,6 @@ def test_search_body_is_what_the_career_site_sends():
         "offset": 40,
         "searchText": "",
     }
-
-
-# --- parse() and parse_detail() -----------------------------------------------------
 
 
 def test_parse_reads_one_listing_page():
@@ -143,9 +137,6 @@ def test_parse_detail_fills_in_the_posting():
     assert job.extra["req_id"] == "R10001"
     assert ADAPTER.parse_detail({}, listed) == listed
     assert ADAPTER.parse_detail({"jobPostingInfo": "x"}, listed) == listed
-
-
-# --- fetch() ------------------------------------------------------------------------
 
 
 def by_title(jobs):
@@ -295,8 +286,6 @@ def test_a_failed_listing_page_raises():
     with pytest.raises(FetchError):
         ADAPTER.fetch(Broken(), TOKEN, "Initech", wants_engineers)
 
-
-# --- In a search -------------------------------------------------------------------
 
 TRACKED = [("Initech", "workday", TOKEN), ("Globex", "lever", "globex")]
 

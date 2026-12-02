@@ -67,7 +67,6 @@ def check_choice(name: str, value: str | None, choices: tuple[str, ...]) -> None
         raise ValueError(f"{name} must be one of {', '.join(choices)}, not {value!r}")
 
 
-# --- Normalizing names, titles and URLs for matching ---------------------------
 #
 # Keys decide when two postings are the same role, so a key that loses
 # information hides real roles from the user. Letters and digits in every script

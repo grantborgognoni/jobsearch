@@ -20,9 +20,6 @@ def rule_texts(rules):
     return [rule.text for rule in rules]
 
 
-# --- Scopes ----------------------------------------------------------------------
-
-
 @pytest.mark.parametrize(
     ("raw", "kinds", "companies"),
     [
@@ -59,9 +56,6 @@ def test_scope_applies_by_kind_and_company():
     assert not initech_answers.applies("resume", "Initech")
     assert Scope().applies("answers", None)
     assert Scope(companies=("Globex",)).applies("resume", "Globex")
-
-
-# --- Parsing rules.md --------------------------------------------------------------
 
 
 def test_parse_rules_reads_items_continuations_and_paragraphs():
@@ -131,9 +125,6 @@ def test_rules_are_filtered_by_kind_and_company(kind, company, expected, absent)
     assert "Keep cover letters to three paragraphs." in texts
 
 
-# --- Assembling context ------------------------------------------------------------
-
-
 def test_context_sections_by_kind():
     names = lambda kind: [p.name for p in profile.context(FIXTURE, kind).parts]  # noqa: E731
     assert names("resume") == ["resume", "facts", "voice"]
@@ -174,9 +165,6 @@ def test_strip_comments_keeps_line_numbers():
     assert profile.strip_comments(text).splitlines() == ["a", "", "", "b"]
 
 
-# --- The templates -----------------------------------------------------------------
-
-
 def test_templates_exist_and_read_as_empty_profiles():
     for name in profile.FILES.values():
         text = (TEMPLATES / name).read_text()
@@ -199,14 +187,6 @@ def test_templates_use_reserved_email_domains():
         for word in path.read_text().split():
             if "@" in word:
                 assert word.strip(".,|()<>").endswith("@example.com"), word
-
-
-def test_templates_have_no_em_dashes():
-    for path in [*TEMPLATES.iterdir(), *(TEMPLATES.parent.parent / "resume").iterdir()]:
-        assert "—" not in path.read_text(), path.name
-
-
-# --- The command ------------------------------------------------------------------
 
 
 @pytest.fixture

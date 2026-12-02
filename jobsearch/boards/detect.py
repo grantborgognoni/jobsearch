@@ -104,9 +104,6 @@ class Detection:
         return self.board is not None
 
 
-# --- Reading URLs ---------------------------------------------------------------
-
-
 def from_url(url: str) -> Candidate | None:
     """The board a URL points to, or None if it isn't a known board's URL."""
     url = unescape(url.strip())
@@ -218,9 +215,6 @@ def workday_parts(token: str) -> tuple[str, str, str]:
     if not (tenant and dc and site):
         raise ValueError(f"not a Workday token: {token!r}; expected tenant.wdN/site")
     return f"{tenant}.{dc}.myworkdayjobs.com", tenant, site
-
-
-# --- Reading pages --------------------------------------------------------------
 
 
 class _PageScan(HTMLParser):
@@ -380,9 +374,6 @@ def _domain_token(url: str) -> str | None:
     return label or None
 
 
-# --- Confirming with the board's API ---------------------------------------------
-
-
 # The first page of a Workday listing, asked for as the Workday adapter's
 # `search_body(0)` does, so the search that follows can reuse it from the cache.
 WORKDAY_FIRST_PAGE = {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""}
@@ -439,9 +430,6 @@ def confirm(candidate: Candidate, fetch_json: FetchJson, post_json: PostJson) ->
     if candidate.board == "workday" and isinstance(payload, dict) and "jobPostings" in payload:
         return Confirmation("confirmed", None, f"{url} listed postings")
     return Confirmation("unknown", None, f"{url} answered in an unexpected shape")
-
-
-# --- The whole search -------------------------------------------------------------
 
 
 def detect(

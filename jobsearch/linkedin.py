@@ -135,9 +135,6 @@ def _words(part: str) -> str | None:
     return " ".join(w[:1].upper() + w[1:] for w in words) or None
 
 
-# --- Finding the company -------------------------------------------------------
-
-
 @dataclass(frozen=True)
 class Company:
     name: str
@@ -183,9 +180,6 @@ def find_company(
         if len(fits) == 1:
             return Company(*fits[0], source)
     return None
-
-
-# --- Matching the title --------------------------------------------------------
 
 
 @dataclass(frozen=True)
@@ -242,9 +236,6 @@ def decide(candidates: list[Candidate]) -> tuple[Candidate | None, str]:
     if best.score >= CONFIDENT_SCORE:
         return best, "medium"
     return None, "low"
-
-
-# --- Putting it together -------------------------------------------------------
 
 
 @dataclass

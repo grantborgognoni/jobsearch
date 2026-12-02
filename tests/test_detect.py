@@ -52,9 +52,6 @@ class Fetcher:
         return detect.detect(url, self.text, self.json, self.post)
 
 
-# --- URLs ----------------------------------------------------------------------
-
-
 @pytest.mark.parametrize(
     "url",
     [
@@ -168,9 +165,6 @@ def test_urls_that_name_no_board(url):
     assert detect.from_url(url) is None
 
 
-# --- Pages -----------------------------------------------------------------------
-
-
 def boards(candidates):
     return [(c.board, c.token) for c in candidates]
 
@@ -255,9 +249,6 @@ def test_careers_links_stay_on_the_site():
     assert links == ["https://initech.example/company/careers/"]
 
 
-# --- Confirming --------------------------------------------------------------------
-
-
 def greenhouse(token="initech"):
     return detect.from_url(f"https://boards.greenhouse.io/{token}")
 
@@ -308,9 +299,6 @@ def test_confirm_reports_a_missing_workday_site():
     site = detect.from_url("https://initech.wd5.myworkdayjobs.com/Gone")
     fetch = Fetcher()
     assert detect.confirm(site, fetch.json, fetch.post).status == "missing"
-
-
-# --- The whole search ----------------------------------------------------------------
 
 
 def test_job_link_is_read_without_fetching_the_page():

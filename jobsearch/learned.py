@@ -60,9 +60,6 @@ class LearnedError(JobsearchError):
     """A fact that doesn't fit the tables, or a learned.toml that can't be read."""
 
 
-# --- Facts --------------------------------------------------------------------
-
-
 @dataclass(frozen=True)
 class Place:
     """A place the tables don't know, as the postings name it."""
@@ -158,9 +155,6 @@ class Learned:
 
 
 EMPTY = Learned()
-
-
-# --- Checking facts against the tables -----------------------------------------
 
 
 def _country(code: str) -> str:
@@ -273,9 +267,6 @@ def check_remote(company: str, countries: Iterable[str] = (), anywhere: bool = F
     if not company.strip():
         raise LearnedError("a company needs a name")
     return Remote(company.strip(), codes, anywhere)
-
-
-# --- Reading and writing ---------------------------------------------------------
 
 
 def _strings(entry: dict, key: str, where: str) -> tuple[str, ...]:

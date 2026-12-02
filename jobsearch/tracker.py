@@ -38,9 +38,6 @@ def _check_date(value: str) -> str:
         raise TrackerError(f"{value!r} isn't a date; use YYYY-MM-DD") from None
 
 
-# --- Companies, roles and postings ---------------------------------------------
-
-
 def set_board(
     conn: sqlite3.Connection,
     name: str,
@@ -203,9 +200,6 @@ def record_posting(conn: sqlite3.Connection, posting: Posting, clock: Clock) -> 
         return Recorded(role_id, posting_id, new_role, True)
 
 
-# --- Applications and events ---------------------------------------------------
-
-
 def _insert_event(conn: sqlite3.Connection, clock: Clock, occurred_on: str | None, **columns):
     columns["occurred_on"] = _check_date(occurred_on or clock.today)
     columns["recorded_at"] = clock.now
@@ -340,8 +334,6 @@ def status_drift(conn: sqlite3.Connection) -> list[int]:
     return [row["id"] for row in rows]
 
 
-# --- Reading -------------------------------------------------------------------
-
 APPLICATIONS_VIEW = """
 SELECT
     a.id,
@@ -387,9 +379,6 @@ def skipped_with_note(conn: sqlite3.Connection, note: str) -> int:
     return conn.execute(
         "SELECT count(*) FROM events WHERE to_status = 'skipped' AND note = ?", (note,)
     ).fetchone()[0]
-
-
-# --- What find-jobs needs ------------------------------------------------------
 
 
 def seen_keys(conn: sqlite3.Connection) -> tuple[set[tuple[str, str]], set[str]]:

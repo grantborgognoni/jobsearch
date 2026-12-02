@@ -293,8 +293,6 @@ def test_vague_locations_are_grouped_for_claude(conn, tmp_path, clock):
     assert report.pending == 0 and report.unknown_places == []
 
 
-# --- Questions and answers ---------------------------------------------------------
-
 BOARD_JOB = json.loads(body("greenhouse"))["jobs"][0]
 
 

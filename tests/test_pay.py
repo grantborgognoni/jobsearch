@@ -285,9 +285,6 @@ def test_describe_writes_the_currency(currency, note):
     assert pay.describe(Pay(150000, 180000, currency, "year")) == note
 
 
-# --- figure() -----------------------------------------------------------------
-
-
 def job(pay_text="", structured=()):
     return Job(
         board="greenhouse",

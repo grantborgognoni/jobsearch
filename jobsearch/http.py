@@ -175,9 +175,6 @@ class RawResponse(Protocol):
 Transport = Callable[[urllib.request.Request, float], RawResponse]
 
 
-# --- TLS -----------------------------------------------------------------------
-
-
 def _has_roots(context: ssl.SSLContext, paths: ssl.DefaultVerifyPaths) -> bool:
     if context.cert_store_stats().get("x509_ca", 0) > 0:
         return True
@@ -233,9 +230,6 @@ def make_ssl_context(
     raise TlsSetupError(TLS_FIX)
 
 
-# --- Rate limiting -------------------------------------------------------------
-
-
 class HostSpacing:
     """Keeps requests to one host at least `interval` seconds apart, across threads.
 
@@ -285,9 +279,6 @@ class HostSpacing:
             self._next[key] = max(self._next.get(key, until), until)
 
 
-# --- Cache ---------------------------------------------------------------------
-
-
 class DiskCache:
     """Response bodies on disk, one file per URL, or per URL and body for a POST.
 
@@ -318,9 +309,6 @@ class DiskCache:
         self.folder.mkdir(parents=True, exist_ok=True)
         header = json.dumps({"url": key, "fetched_at": response.fetched_at})
         write_atomic(self._path(key), header.encode("utf-8") + b"\n" + response.body)
-
-
-# --- Client --------------------------------------------------------------------
 
 
 class _Retry(Exception):
@@ -546,9 +534,6 @@ class HttpClient:
             if self._transport is None:
                 self._transport = urllib_transport(make_ssl_context())
             return self._transport
-
-
-# --- Public hosts only --------------------------------------------------------
 
 
 # Returns the IP addresses a host name resolves to. Tests pass a fake.

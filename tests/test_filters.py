@@ -37,9 +37,6 @@ def make_prefs(**search):
     )
 
 
-# --- Titles -------------------------------------------------------------------
-
-
 @pytest.mark.parametrize(
     ("posted", "wanted", "match"),
     [
@@ -218,9 +215,6 @@ def test_company_skipped(company, skip, hit):
     assert filters.company_skipped(company, skip) == hit
 
 
-# --- apply() ------------------------------------------------------------------
-
-
 def reasons(result):
     return {d.job.title: d.reason for d in result.dropped}
 
@@ -369,8 +363,6 @@ def test_an_ineligible_copy_doesnt_hide_the_eligible_one():
     result = filters.apply(jobs, make_prefs())
     assert [k.job.locations for k in result.kept] == [("Remote - USA",)]
 
-
-# --- Near misses --------------------------------------------------------------
 
 BATCH = [
     "Software Engineer, iOS",

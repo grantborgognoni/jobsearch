@@ -293,8 +293,6 @@ def verdict(locations, prefs, workplace=None):
     return v.keep, v.uncertain
 
 
-# --- Where the user lives is separate from where they'd work --------------------
-
 OHIO_REMOTE = Location(home_region="OH")  # lives in Ohio, wants remote roles only
 BROOKLYN = Location(home_region="NY", home_metro="New York", metros=["New York"])
 ONTARIO = Location(country="CA", home_region="ON")
@@ -319,9 +317,6 @@ def test_home_metro_alone_implies_its_states():
     assert location.home(Location(home_region="Texas")).home_regions == {"TX"}
 
 
-# --- Remote roles limited to some states -----------------------------------------
-
-
 @pytest.mark.parametrize(
     ("posted", "keep"),
     [
@@ -340,9 +335,6 @@ def test_state_limited_remote_needs_the_users_state(posted, keep):
 def test_state_limited_remote_without_a_home_region_is_kept_with_a_note():
     v = location.judge(job("Vermont - Remote"), DEFAULT)
     assert (v.keep, v.uncertain, v.reason) == (True, False, "remote, US (only VT)")
-
-
-# --- Parsing ---------------------------------------------------------------------
 
 
 @pytest.mark.parametrize(
@@ -386,9 +378,6 @@ def test_a_city_and_a_country_wide_remote_option_are_two_places():
     assert verdict(["Denver, US-Remote"], NO_REMOTE) == (False, False)
 
 
-# --- Each listed option is judged on its own ------------------------------------
-
-
 @pytest.mark.parametrize("board", ["onsite", "hybrid"])
 def test_a_remote_option_counts_whatever_the_board_says(board):
     assert verdict(["Boulder, CO", "US / Remote"], OHIO_REMOTE, board) == (True, False)
@@ -404,9 +393,6 @@ def test_unscoped_remote_is_open_where_the_other_places_are():
 def test_bare_country_next_to_its_cities_isnt_a_remote_option():
     assert verdict(["Houston, TX", "United States"], OHIO_REMOTE) == (False, False)
     assert verdict(["United States"], OHIO_REMOTE) == (True, False)
-
-
-# --- Remote roles that list many cities ------------------------------------------
 
 
 def test_remote_job_listing_offices_and_a_country_is_country_wide():
@@ -430,9 +416,6 @@ def test_remote_near_a_city_in_the_home_region_is_uncertain_without_a_home_metro
     with_metro = Location(country="CA", home_region="ON", home_metro="Toronto")
     assert verdict(["Remote - Toronto"], with_metro) == (True, False)
     assert verdict(["Remote - Ottawa"], with_metro) == (False, False)
-
-
-# --- Places the tables don't know ------------------------------------------------
 
 
 @pytest.mark.parametrize(

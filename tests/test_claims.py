@@ -33,9 +33,6 @@ def numbers(text):
     return [(n.text, n.kind, n.value, n.month) for n in claims.extract(text)[0]]
 
 
-# --- Rounding ------------------------------------------------------------------------
-
-
 @pytest.mark.parametrize(
     ("claim", "fact", "ok"),
     [
@@ -82,9 +79,6 @@ def test_rounding_up_only_after_words_that_say_so():
 )
 def test_nearly_rounds_up_by_less_than_a_tenth_to_the_next_round_step(claim, fact):
     assert not claims.rounds_to(claim, fact, up=True)
-
-
-# --- Reading numbers -------------------------------------------------------------------
 
 
 @pytest.mark.parametrize(
@@ -217,9 +211,6 @@ def test_scheduling_numbers_are_ignored():
 
 def test_comments_in_a_draft_are_ignored():
     assert numbers("<!-- 99 notes -->\nNo numbers here.") == []
-
-
-# --- Checking drafts against the profile -------------------------------------------------
 
 
 def test_the_brief_cases(facts):
@@ -410,9 +401,6 @@ def test_missing_profile_files_are_listed(tmp_path):
     facts, missing = claims.load_facts(tmp_path)
     assert missing == ["profile/resume.md", "profile/answers.md"]
     assert [f.text for f in facts] == ["12,480"]
-
-
-# --- The command ---------------------------------------------------------------------------
 
 
 @pytest.fixture

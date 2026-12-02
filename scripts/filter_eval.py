@@ -113,9 +113,6 @@ merges.jsonl     {"id": ..., "same_role": true}
 """
 
 
-# --- collect -------------------------------------------------------------------
-
-
 def collect(seed: Path) -> None:
     with seed.open(newline="", encoding="utf-8") as handle:
         companies = [row for row in csv.DictReader(handle) if row["board"] in ADAPTERS]
@@ -170,9 +167,6 @@ def to_job(record: dict) -> Job:
         pay=tuple(pay.Pay(**p) for p in record["pay"]),
         pay_text=record["pay_text"],
     )
-
-
-# --- sample --------------------------------------------------------------------
 
 
 def _write(name: str, items: list[dict]) -> None:
@@ -250,9 +244,6 @@ def sample(
         ],
     )
     _write("merges", [{"id": f"m{i}", "titles": g} for i, g in enumerate(picked_merges)])
-
-
-# --- score ---------------------------------------------------------------------
 
 
 def _labels(name: str) -> dict[str, dict]:

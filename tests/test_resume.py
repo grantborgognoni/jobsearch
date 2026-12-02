@@ -18,9 +18,6 @@ from jobsearch.cli import main
 FIXTURE = Path(__file__).parent / "fixtures" / "apply" / "profile" / "resume.md"
 
 
-# --- Markdown to HTML -------------------------------------------------------------------
-
-
 @pytest.mark.parametrize(
     ("markdown", "html"),
     [
@@ -130,9 +127,6 @@ def test_the_stylesheet_is_ats_friendly():
     assert "@page" in css
 
 
-# --- Finding a browser --------------------------------------------------------------------
-
-
 def no_which(name):
     return None
 
@@ -170,9 +164,6 @@ def test_find_browser_returns_the_first_that_exists():
     found = resume.find_browser("darwin", {}, no_which, exists=present.__contains__)
     assert found == "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"
     assert resume.find_browser("darwin", {}, no_which, exists=lambda p: False) is None
-
-
-# --- Counting pages -----------------------------------------------------------------------
 
 
 def pdf(pages: int, *, packed: bool = False) -> bytes:
@@ -219,9 +210,6 @@ def test_count_pages_ignores_the_pages_tree_and_spacing():
 def test_count_pages_survives_a_broken_stream():
     data = b"<< /Type /ObjStm /Filter /FlateDecode >>\nstream\nnot zlib\nendstream\n"
     assert resume.count_pages(data + b"<< /Type /Page >>") == 1
-
-
-# --- Printing -----------------------------------------------------------------------------
 
 
 class FakeBrowser:
@@ -296,9 +284,6 @@ def test_a_browser_that_cannot_start_is_an_error(tmp_path):
 
     with pytest.raises(resume.PrintError, match="couldn't print"):
         resume.print_pdf("nope", tmp_path / "r.html", tmp_path / "r.pdf", run=broken)
-
-
-# --- The command --------------------------------------------------------------------------
 
 
 def test_command_without_a_browser(tmp_path, monkeypatch, capsys):

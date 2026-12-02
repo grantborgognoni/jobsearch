@@ -86,8 +86,6 @@ class Fetched:
     apply_url: str | None = None
 
 
-# --- Finding the posting on its board ----------------------------------------------
-
 _GREENHOUSE_PATH = re.compile(r"^/([^/]+)/jobs/(\d+)")
 _LEVER_PATH = re.compile(r"^/([^/]+)/([0-9a-fA-F-]{36})")
 _ASHBY_PATH = re.compile(r"^/([^/]+)/([0-9a-fA-F-]{36})")
@@ -159,9 +157,6 @@ def apply_link(ref: BoardRef) -> str:
     return ref.url
 
 
-# --- Greenhouse --------------------------------------------------------------------
-
-
 def _labels(values: Any) -> list[str]:
     return [clean(v.get("label")) for v in items(values) if isinstance(v, dict) and v.get("label")]
 
@@ -223,9 +218,6 @@ def parse_greenhouse(payload: Any) -> list[Question]:
     return found
 
 
-# --- Fetching ----------------------------------------------------------------------
-
-
 def fetch(
     client: JsonClient, ref: BoardRef | None, company: str, *, need_text: bool = True
 ) -> Fetched:
@@ -281,8 +273,6 @@ def _posting(client: JsonClient, ref: BoardRef, company: str) -> Job | None:
     wanted = f"{ref.token}:{ref.job_id}"
     return next((job for job in jobs if job.external_id == wanted), None)
 
-
-# --- Writing questions.md ------------------------------------------------------------
 
 SECTION_TITLES = {
     "application": "Application",

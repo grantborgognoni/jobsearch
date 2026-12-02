@@ -57,8 +57,6 @@ def annualize(amount: float, period: str) -> int:
     return round(amount * PER_YEAR[period])
 
 
-# --- Parsing ------------------------------------------------------------------
-
 # Letters written before "$" to say which dollar: "US$", "C$", "CA$", "NT$".
 _DOLLARS = {
     "US": "USD", "C": "CAD", "CA": "CAD", "A": "AUD", "AU": "AUD", "NZ": "NZD", "S": "SGD",
@@ -340,9 +338,6 @@ def parse(text: str) -> list[Pay]:
             )
         )
     return found
-
-
-# --- Judging against the floor -------------------------------------------------
 
 
 @dataclass(frozen=True)

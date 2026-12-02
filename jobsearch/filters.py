@@ -40,9 +40,6 @@ from jobsearch.learned import EMPTY, Learned
 from jobsearch.model import company_key, title_key, title_words, url_key
 from jobsearch.prefs import Prefs
 
-# --- Titles -------------------------------------------------------------------
-
-
 # How a posted title compares with the user's titles. See `title_match()`.
 MATCH, CHECK, NO = "match", "check", "no"
 # A leading "=" marks an entry that matches only as a phrase, never as loose words.
@@ -174,9 +171,6 @@ def excluded_word(title: str, exclude: Iterable[str]) -> str | None:
     return None
 
 
-# --- Companies ----------------------------------------------------------------
-
-
 def company_skipped(company: str, skip: Iterable[str]) -> str | None:
     """The skip entry that covers this company, if any."""
     key = company_key(company)
@@ -185,9 +179,6 @@ def company_skipped(company: str, skip: Iterable[str]) -> str | None:
         if skip_key and (key == skip_key or key.startswith(skip_key + " ")):
             return entry
     return None
-
-
-# --- Results ------------------------------------------------------------------
 
 
 @dataclass(frozen=True)

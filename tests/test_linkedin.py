@@ -34,9 +34,6 @@ def jobs(name: str, company: str):
     return ADAPTERS["greenhouse"].parse(board(name), name, company)
 
 
-# --- Reading links -------------------------------------------------------------
-
-
 @pytest.mark.parametrize(
     "url",
     [
@@ -102,9 +99,6 @@ def test_links_that_cant_be_read_say_why(url, problem):
         linkedin.parse_link(url)
 
 
-# --- Companies and titles -------------------------------------------------------
-
-
 def test_tracked_companies_come_before_the_seed_list():
     tracked = [("Initech, Inc.", "ashby", "initech-inc")]
     found = linkedin.find_company("initech", tracked, SEED)
@@ -151,9 +145,6 @@ def test_weak_and_missing_matches_pick_nothing():
         None,
         "none",
     )
-
-
-# --- Resolving ------------------------------------------------------------------
 
 
 class Fetch:
@@ -235,9 +226,6 @@ def test_the_fetch_gets_a_title_prefilter():
     assert not seen["keep"]("Legal Intern, Tax")
 
 
-# --- Recording ------------------------------------------------------------------
-
-
 def test_record_puts_both_postings_on_one_role(conn, tmp_path, clock):
     link = linkedin.parse_link(SLUG)
     job = resolve(SLUG).match.job
@@ -280,9 +268,6 @@ def test_record_writes_neither_posting_when_one_fails(conn, tmp_path, clock, mon
         linkedin.record(conn, tmp_path, link, job, clock)
     assert conn.execute("SELECT count(*) FROM postings").fetchone()[0] == 0
     assert conn.execute("SELECT count(*) FROM roles").fetchone()[0] == 0
-
-
-# --- The command ----------------------------------------------------------------
 
 
 class FakeHttpClient:
