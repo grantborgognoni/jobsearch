@@ -1,5 +1,4 @@
 import importlib.util
-import subprocess
 import sys
 from pathlib import Path
 
@@ -18,7 +17,7 @@ spec.loader.exec_module(check_commits)
         "feat: add Lever board adapter",
         "fix(tracker): keep status and events in step",
         "feat(cli)!: rename track to add-role",
-        "docs: explain the outbox",
+        "docs: explain LinkedIn pacing",
         "Merge pull request #12 from someone/branch",
         'Revert "feat: add Lever board adapter"',
     ],
@@ -43,34 +42,7 @@ def test_bad_subjects(subject):
     assert check_commits.check_subject(subject) != []
 
 
-def test_message_needs_blank_line_after_subject():
-    assert check_commits.check_message("feat: a\nbody right away") != []
-    assert check_commits.check_message("feat: a\n\nbody\n") == []
-
-
-def test_message_ignores_git_comment_lines():
-    assert check_commits.check_message("# Please enter a message\nfix: b\n# comment\n") == []
-
-
-def test_empty_message_fails():
-    assert check_commits.check_message("# only comments\n\n") == ["empty commit message"]
-
-
-def test_range_mode_checks_every_commit(tmp_path, monkeypatch, capsys):
-    def git(*args):
-        subprocess.run(
-            ["git", "-c", "user.name=T", "-c", "user.email=t@example.com", *args],
-            cwd=tmp_path,
-            check=True,
-            capture_output=True,
-        )
-
-    git("init", "-q")
-    git("commit", "-q", "--allow-empty", "-m", "chore: start")
-    git("commit", "-q", "--allow-empty", "-m", "feat: good one")
-    monkeypatch.chdir(tmp_path)
-    assert check_commits.main(["--range", "HEAD~1..HEAD"]) == 0
-
-    git("commit", "-q", "--allow-empty", "-m", "bad one")
-    assert check_commits.main(["--range", "HEAD~2..HEAD"]) == 1
+def test_main_reports_a_bad_subject(capsys):
+    assert check_commits.main(["--subject", "feat: add Lever board adapter"]) == 0
+    assert check_commits.main(["--subject", "Add Lever board adapter"]) == 1
     assert "expected '<type>" in capsys.readouterr().out

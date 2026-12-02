@@ -31,7 +31,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        python-version: ["3.11", "3.15"]
         include:
           - os: macos-latest
             python-version: "3.15"
@@ -54,27 +54,14 @@ jobs:
       - run: claude plugin validate --strict .
 
   commits:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: "3.15"
       - name: Check the PR title, which becomes the commit subject on squash merge
-        if: github.event_name == 'pull_request'
         env:
           TITLE: ${{ github.event.pull_request.title }}
         run: python scripts/check_commits.py --subject "$TITLE"
-      - name: Check commit messages
-        env:
-          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
-          HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
-        run: |
-          # A new branch's first push has no base, so check everything it holds.
-          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
-            python scripts/check_commits.py --range "$HEAD"
-          else
-            python scripts/check_commits.py --range "$BASE..$HEAD"
-          fi

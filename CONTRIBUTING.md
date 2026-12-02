@@ -9,7 +9,6 @@ You need Python 3.11 or newer, git and Claude Code.
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install --group dev
-git config core.hooksPath .githooks   # checks each commit message as you write it
 ```
 
 The plugin itself uses only the Python standard library, because Claude Code plugins can't install packages. `ruff`, `pytest` and `mutmut` are development tools only. A test fails if code under `jobsearch/` imports anything else.
@@ -25,6 +24,8 @@ claude plugin validate --strict .
 ```
 
 Tests use recorded fixtures and never touch the network.
+
+Run `python3 scripts/verify_seed.py` now and then to find seed companies whose boards have moved.
 
 The rules whose mistakes nobody would notice, such as status moves, the per-company cap, the filters and the claim check, also get mutation testing: `mutmut` breaks the code in small ways and checks that a test fails each time. Point `paths_to_mutate` in `pyproject.toml` at the module you changed, then run `.venv/bin/mutmut run` and `.venv/bin/mutmut results`. A surviving change that would give a wrong answer needs a test. One that can't change behavior, such as a reworded message, doesn't.
 
