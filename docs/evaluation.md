@@ -22,20 +22,20 @@
 | Pay, yearly figure within 2% | 94% | 97% |
 | Duplicate merges that hid a different role | 11 of 80 | 1 of 80 |
 
-The lessons became design rules:
+The results changed the design:
 
 - **Lists of domain knowledge in code don't scale.** An abbreviation list for titles (SWE, SRE, TPM) changed nothing measurable, because the misses were real synonyms ("iOS Engineer" for a software engineer), not abbreviations. Titles now match a list of variants that Claude proposes at setup and the user approves. The code only normalizes spelling.
 - **When the rules can't tell, ask, don't guess.** No city table covers the world. A location the rules don't recognize is now marked uncertain, and Claude judges each distinct one, instead of the code keeping or dropping it silently.
 - **Normalization must keep every script.** Stripping non-Latin text made different Korean and Japanese titles look identical, so one of them was hidden as a duplicate.
 - **Misses cost more than extra roles.** An extra role costs Claude a moment to rate it. A missed role is invisible. The filters are tuned for recall.
 
-## Doubt, answered once
+## Roles the filters can't decide
 
-The first round left a pattern. Wherever a filter lacks knowledge, it still has to keep or drop, and Claude's judgments were made each run and then forgotten. So the filters now share one mechanism: **the CLI flags doubt mechanically, Claude answers a small question, and the stored answer applies from then on.** Roles in doubt are held out of the shortlist and asked about, never dropped.
+The first round left a pattern. Wherever a filter lacks knowledge, it still has to keep or drop, and Claude's judgments were made each run and then forgotten. So the filters now share one mechanism: the CLI flags doubt mechanically, Claude answers a small question, and the stored answer applies from then on. Roles in doubt are held out of the shortlist and asked about, never dropped.
 
 - **Titles.** An entry found in a title as a phrase is a match. All of its words present but not as a phrase is a check, which Claude judges from the title alone. Across 700 labeled titles, phrase matches were 95% right (189 of 198) and loose matches 27% right (17 of 63), yet loose matches held 84% of the wrong keeps. Titles Claude rejects are recorded as skipped, so they don't return. An entry written as `"=Platform Engineer"` matches only as a phrase, for entries whose loose matches are rarely wanted.
 - **Locations.** "Uncertain" mixed two questions: real places the tables lack, which are concentrated (three town names carried 77% of one profile's uncertain jobs), and remote roles that don't say where, best answered by where the company's other postings are. Claude records facts, not verdicts: a place's country, state and metro, or a company's remote countries. The CLI checks them against the tables and keeps them in the workspace's `learned.toml`, where the user can read and correct them.
-- **Pay.** A figure is marked doubtful when the ranges in the user's currency give more than one distinct yearly figure, or when it was read as yearly from text with a shorter period word. A doubtful figure below the floor holds the role, and Claude records the figure it reads. The tier word lists are frozen: each new list entry fixed one posting.
+- **Pay.** A figure is marked doubtful when the ranges in the user's currency give more than one distinct yearly figure, or when it was read as yearly from text with a shorter period word. A doubtful figure below the floor holds the role, and Claude records the figure it reads.
 
 Pay is scored by decisions, not figures: a misread figure costs something only when it drops a wanted role without asking. Title precision is reported two ways: with Claude's judgments of the loose matches, and with every loose match kept, as the code did before.
 
@@ -48,9 +48,9 @@ Pay is scored by decisions, not figures: a misread figure costs something only w
 | Pay, wanted roles dropped without a flag, at 100k, 150k and 200k | 0, 0, 0 | 0, 0, 0 (without flags: 0, 1, 0) | 0, 0, 0 (without flags: 0, 1, 2) |
 | Pay, roles asked about at 100k, 150k and 200k | 3, 6, 22 of 221 | 2, 5, 11 of 134 | 1, 8, 17 of 138 |
 
-The pay signals were chosen after reading the second sample's misses, so the third sample was drawn fresh, excluding both earlier ones. Its labels were written by the person implementing the signals, so they aren't independent. It found two mechanical grammar bugs, now fixed: a period after each amount of a range ("$24.50/hr - $33/hr") and a comma before "to". Its flag rate is above the 15% target, mostly from postings listing several tiers or both base and OTE, but a flag costs a question only when the figure falls below the floor.
+The pay signals were chosen after reading the second sample's misses, so the third sample was drawn fresh, excluding both earlier ones. Its labels were written by the person implementing the signals, so they aren't independent. It found two mechanical grammar bugs, now fixed: a period after each amount of a range ("$24.50/hr - $33/hr") and a comma before "to".
 
-Asking costs little. On a first search of the whole corpus, six simulated users had 43 to 388 title checks, about 37 tokens each, and then 1 to 16 places, companies or pay readings to answer, under 4,000 tokens in all. The fit rater reads a whole posting for each role, a median of 6,300 characters, so a title rejected early saves more than its question costs. A later search asks only about new postings.
+Each question is cheap. On a first search of the whole corpus, six simulated users had 43 to 388 title checks, about 37 tokens each, and then 1 to 16 places, companies or pay readings to answer, under 4,000 tokens in all. The fit rater reads a whole posting for each role, a median of 6,300 characters, so a title rejected early saves more than its question costs. A later search asks only about new postings.
 
 ## Running it
 

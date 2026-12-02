@@ -12,7 +12,7 @@
 | `templates/workspace/` | Files `jobsearch init` writes into a workspace: `jobsearch.toml`, the managed `CLAUDE.md` section and `.gitignore` block, and starter `profile/` files ([profile.md](profile.md)) |
 | `templates/resume/` | The print stylesheet `jobsearch render-resume` uses |
 | `guides/` | Reference the agents read, such as the showing-value guide |
-| `scripts/` | Repository tooling: the commit message check, the eval builder and the filter evaluation |
+| `scripts/` | Repository tooling: the commit message check, the eval builder, the filter evaluation and the seed list check |
 | `tests/` | pytest suite. Recorded fixtures, no network |
 | `evals/` | `claude plugin eval` cases |
 | `examples/candidate/` | A fictional candidate's workspace |

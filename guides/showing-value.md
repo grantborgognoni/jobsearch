@@ -14,12 +14,12 @@ How to make real experience land with the person reading an application. These n
 - **Scale numbers show what the system handles,** when a non-specialist can read them.
 - **Output numbers need context.** A count of releases or commits means little on its own.
 - **Translate precise technical numbers** into what they mean for the reader, such as saying a change roughly halved a cost instead of quoting two exact figures.
-- **Specific and checkable beats impressive-sounding.**
+- Prefer a specific number a reader could check over one that sounds bigger.
 
 ## Keep it honest and plain
 
 - **Credit accurately.** "I built" for your own work, "we grew" for a team's result.
-- **Plain beats spin.** Softened phrases read as managed, and readers notice.
+- Say it plainly. Softened phrases read as managed, and readers notice.
 - **Answer the question they'll ask,** in one plain line: a gap, a step down in title, leaving a company you started, a short stint.
 - **Every detail must connect to the role.**
 - **Choose history per role.** Management experience helps for leadership roles, and can raise an "overqualified" worry for hands-on ones.

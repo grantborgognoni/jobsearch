@@ -1,6 +1,6 @@
 # The tracker
 
-The tracker is a SQLite file, `jobsearch.db`, in the user's workspace. The `jobsearch` CLI is its only writer, so every change passes the same checks and lands in the history.
+The tracker is a SQLite file, `jobsearch.db`, in your workspace. The `jobsearch` CLI is its only writer, so every change passes the same checks and lands in the history.
 
 ## Roles and postings
 
@@ -33,7 +33,7 @@ Events are append-only. A mistake is fixed by recording a new event, not by edit
 
 ## Dates
 
-Columns ending in `_at` are UTC timestamps the CLI records. Columns ending in `_on` are local calendar dates: the day something happened, as the user would say it. `jobsearch status` counts business days between `_on` dates to find applications that have gone quiet.
+Columns ending in `_at` are UTC timestamps the CLI records. Columns ending in `_on` are local calendar dates: the day something happened, as you would say it. `jobsearch status` counts business days between `_on` dates to find applications that have gone quiet.
 
 ## Schema changes
 

@@ -1,9 +1,9 @@
 # Example candidate: Avery Quinn
 
-A complete, fictional job search folder. Every person, company and number here is made up. The evals use it, and you can use it to try the plugin without entering your own details:
+A complete, fictional job search workspace. Every person, company and number here is made up. The evals use it, and you can use it to try the plugin without entering your own details:
 
 ```sh
-cp -r examples/candidate /tmp/avery && cd /tmp/avery
+cp -r examples/candidate ~/avery-search && cd ~/avery-search
 claude    # then run /jobsearch:find-jobs, then /jobsearch:apply <id>
 ```
 
