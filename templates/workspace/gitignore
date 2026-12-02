@@ -1,0 +1,9 @@
+# Database backups made before each migration
+backups/
+# Cached job board responses, refetched as needed
+.cache/
+# SQLite's temporary files
+*.db-journal
+*.db-wal
+*.db-shm
+.DS_Store

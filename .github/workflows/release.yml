@@ -1,0 +1,21 @@
+name: Release
+
+# release-please reads the Conventional Commits on main, keeps a release pull
+# request with the next version and changelog, and tags the release when it's
+# merged. The version in plugin.json and the CLI move together.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v5
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

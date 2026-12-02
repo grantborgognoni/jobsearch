@@ -1,0 +1,46 @@
+{
+  "total": 0,
+  "jobPostings": [
+    {
+      "title": "Warehouse Associate 15",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-15_R20015",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20015"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 16",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-16_R20016",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20016"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 17",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-17_R20017",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20017"
+      ]
+    }
+  ],
+  "facets": [
+    {
+      "facetParameter": "locationCountry",
+      "descriptor": "Country",
+      "values": [
+        {
+          "descriptor": "United States of America",
+          "id": "c0ffee01",
+          "count": 23
+        }
+      ]
+    }
+  ],
+  "userAuthenticated": false
+}

@@ -1,0 +1,14 @@
+{
+  "name": "grantborgognoni-jobsearch",
+  "description": "Grant Borgognoni's Claude Code plugins. Holds jobsearch, which finds jobs, tailors resumes, fills applications and tracks their status.",
+  "owner": {
+    "name": "Grant Borgognoni",
+    "url": "https://github.com/grantborgognoni"
+  },
+  "plugins": [
+    {
+      "name": "jobsearch",
+      "source": "./"
+    }
+  ]
+}

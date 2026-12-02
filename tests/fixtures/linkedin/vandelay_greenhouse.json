@@ -1,0 +1,54 @@
+{
+  "jobs": [
+    {
+      "id": 5100001,
+      "title": "Backend Engineer, Logistics",
+      "absolute_url": "https://job-boards.greenhouse.io/vandelay/jobs/5100001",
+      "location": {"name": "Newark, NJ"},
+      "departments": [{"name": "Engineering"}],
+      "first_published": "2026-11-20T09:00:00-05:00",
+      "updated_at": "2026-11-25T09:00:00-05:00",
+      "content": "&lt;p&gt;Vandelay Industries moves latex across the world.&lt;/p&gt;&lt;p&gt;Base salary range: $140,000 - $170,000&lt;/p&gt;"
+    },
+    {
+      "id": 5100002,
+      "title": "Backend Engineer, Logistics",
+      "absolute_url": "https://job-boards.greenhouse.io/vandelay/jobs/5100002",
+      "location": {"name": "Remote - USA"},
+      "departments": [{"name": "Engineering"}],
+      "first_published": "2026-11-21T09:00:00-05:00",
+      "updated_at": "2026-11-25T09:00:00-05:00",
+      "content": "&lt;p&gt;Vandelay Industries moves latex across the world.&lt;/p&gt;"
+    },
+    {
+      "id": 5100003,
+      "title": "Senior Data Analyst, Imports",
+      "absolute_url": "https://job-boards.greenhouse.io/vandelay/jobs/5100003",
+      "location": {"name": "Newark, NJ"},
+      "departments": [{"name": "Analytics"}],
+      "first_published": "2026-11-18T09:00:00-05:00",
+      "updated_at": "2026-11-25T09:00:00-05:00",
+      "content": "&lt;p&gt;Analyze import and export flows.&lt;/p&gt;"
+    },
+    {
+      "id": 5100004,
+      "title": "Data Analyst, Exports",
+      "absolute_url": "https://job-boards.greenhouse.io/vandelay/jobs/5100004",
+      "location": {"name": "Newark, NJ"},
+      "departments": [{"name": "Analytics"}],
+      "first_published": "2026-11-18T09:00:00-05:00",
+      "updated_at": "2026-11-25T09:00:00-05:00",
+      "content": "&lt;p&gt;Analyze export flows.&lt;/p&gt;"
+    },
+    {
+      "id": 5100005,
+      "title": "Sales Development Representative",
+      "absolute_url": "https://job-boards.greenhouse.io/vandelay/jobs/5100005",
+      "location": {"name": "New York, NY"},
+      "departments": [{"name": "Sales"}],
+      "first_published": "2026-11-10T09:00:00-05:00",
+      "updated_at": "2026-11-25T09:00:00-05:00",
+      "content": "&lt;p&gt;Find new buyers for latex.&lt;/p&gt;"
+    }
+  ]
+}

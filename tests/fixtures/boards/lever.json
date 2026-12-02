@@ -1,0 +1,229 @@
+[
+  {
+    "additionalPlain": "About Globex\nGlobex makes industrial robots that sort, pack and ship parts for mid-sized factories. We’re 600 people across four offices.\n",
+    "additional": "<div><b>About Globex</b></div><div>Globex makes industrial robots that sort, pack and ship parts for mid-sized factories. We&rsquo;re 600 people across four offices.</div>",
+    "categories": {
+      "commitment": "Full-time",
+      "department": "Software",
+      "location": "Austin, TX",
+      "team": "Autonomy",
+      "allLocations": [
+        "Austin, TX",
+        "Boston, MA",
+        "Seattle, WA",
+        "Denver, CO"
+      ]
+    },
+    "createdAt": 1792604051949,
+    "descriptionPlain": "Globex robots pick parts they have never seen before. You’ll train the perception models that make that work & ship them to the fleet.\n",
+    "description": "<p>Globex robots pick parts they have never seen before. You&rsquo;ll train the perception models that make that work &amp; ship them to the fleet.</p>",
+    "id": "3f1c2a9e-8b4d-4e6f-9a01-2b3c4d5e6f70",
+    "lists": [
+      {
+        "text": "In this role, you will...",
+        "content": "<div>\n\n<li>\n<p>Train and evaluate detection models on factory data</p>\n</li>\n<li>\n<p>Profile inference on the robot&rsquo;s onboard GPU</p>\n</li>\n</div>"
+      },
+      {
+        "text": "Qualifications",
+        "content": "<div>\n\n<li>\n<p>3+ years building ML systems</p>\n</li>\n<li>\n<p>Strong Python and C++</p>\n</li>\n</div>"
+      }
+    ],
+    "text": "Machine Learning Engineer - Perception",
+    "country": "US",
+    "workplaceType": "hybrid",
+    "opening": "",
+    "openingPlain": "",
+    "descriptionBody": "<p>Globex robots pick parts they have never seen before. You&rsquo;ll train the perception models that make that work &amp; ship them to the fleet.</p>",
+    "descriptionBodyPlain": "Globex robots pick parts they have never seen before. You’ll train the perception models that make that work & ship them to the fleet.\n",
+    "hostedUrl": "https://jobs.lever.co/globex/3f1c2a9e-8b4d-4e6f-9a01-2b3c4d5e6f70",
+    "applyUrl": "https://jobs.lever.co/globex/3f1c2a9e-8b4d-4e6f-9a01-2b3c4d5e6f70/apply",
+    "salaryRange": {
+      "min": 254000,
+      "max": 305000,
+      "currency": "USD",
+      "interval": "per-year-salary"
+    },
+    "salaryDescription": "<div><strong style=\"font-size: 16px;\">Base Salary Range</strong></div>\n<div>&nbsp;</div>\n<div><span style=\"font-size: 16px;\">Pay has three parts at Globex: salary, stock and an annual bonus. The listed range covers base salary only and varies by location and level.</span></div>",
+    "salaryDescriptionPlain": "Base Salary Range\n\n \n\nPay has three parts at Globex: salary, stock and an annual bonus. The listed range covers base salary only and varies by location and level.\n"
+  },
+  {
+    "additionalPlain": "",
+    "additional": "",
+    "categories": {
+      "commitment": "Full-time",
+      "department": "Manufacturing Operations",
+      "location": "Columbus, OH",
+      "team": "Logistics",
+      "allLocations": [
+        "Columbus, OH"
+      ]
+    },
+    "createdAt": 1792863251000,
+    "descriptionPlain": "Receive, store and issue the spare parts our technicians need, and keep the counts right.\n",
+    "description": "<p>Receive, store and issue the spare parts our technicians need, and keep the counts right.</p>",
+    "id": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+    "lists": [
+      {
+        "text": "Qualifications",
+        "content": "<div>\n\n<li>\n<p>Forklift certification, or willing to get it</p>\n</li>\n</div>"
+      }
+    ],
+    "text": "Warehouse Associate",
+    "country": "US",
+    "workplaceType": "onsite",
+    "opening": "",
+    "openingPlain": "",
+    "descriptionBody": "<p>Receive, store and issue the spare parts our technicians need, and keep the counts right.</p>",
+    "descriptionBodyPlain": "Receive, store and issue the spare parts our technicians need, and keep the counts right.\n",
+    "hostedUrl": "https://jobs.lever.co/globex/5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+    "applyUrl": "https://jobs.lever.co/globex/5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d/apply",
+    "salaryRange": {
+      "currency": "USD",
+      "interval": "per-hour-wage",
+      "min": 30.25,
+      "max": 45.75
+    },
+    "salaryDescription": "<div><strong style=\"font-size: 16px;\">Base Salary Range</strong></div>\n<div>&nbsp;</div>\n<div><span style=\"font-size: 16px;\">Pay has three parts at Globex: salary, stock and an annual bonus. The listed range covers base salary only and varies by location and level.</span></div>",
+    "salaryDescriptionPlain": "Base Salary Range\n\n \n\nPay has three parts at Globex: salary, stock and an annual bonus. The listed range covers base salary only and varies by location and level.\n"
+  },
+  {
+    "additionalPlain": "About Globex\nGlobex makes industrial robots that sort, pack and ship parts for mid-sized factories. We’re 600 people across four offices.\n",
+    "additional": "<div><b>About Globex</b></div><div>Globex makes industrial robots that sort, pack and ship parts for mid-sized factories. We&rsquo;re 600 people across four offices.</div>",
+    "categories": {
+      "commitment": "Full-time",
+      "department": "Hardware",
+      "location": "Manchester, UK",
+      "team": "Mechanical",
+      "allLocations": [
+        "Manchester, UK"
+      ]
+    },
+    "createdAt": 1790000000000,
+    "descriptionPlain": "Design the grippers on our next arm, from first sketch to production.\n",
+    "description": "<p>Design the grippers on our next arm, from first sketch to production.</p>",
+    "id": "7e8f9a0b-1c2d-4e3f-a4b5-c6d7e8f9a0b1",
+    "lists": [
+      {
+        "text": "What you bring",
+        "content": "<div>\n\n<li>\n<p>8+ years of mechanical design</p>\n</li>\n<li>\n<p>CAD and FEA</p>\n</li>\n</div>"
+      }
+    ],
+    "text": "Staff Mechanical Engineer, Grippers",
+    "country": "GB",
+    "workplaceType": "onsite",
+    "opening": "",
+    "openingPlain": "",
+    "descriptionBody": "<p>Design the grippers on our next arm, from first sketch to production.</p>",
+    "descriptionBodyPlain": "Design the grippers on our next arm, from first sketch to production.\n",
+    "hostedUrl": "https://jobs.lever.co/globex/7e8f9a0b-1c2d-4e3f-a4b5-c6d7e8f9a0b1",
+    "applyUrl": "https://jobs.lever.co/globex/7e8f9a0b-1c2d-4e3f-a4b5-c6d7e8f9a0b1/apply",
+    "salaryRange": {
+      "min": 111000,
+      "max": 153000,
+      "currency": "GBP",
+      "interval": "per-year-salary"
+    },
+    "salaryDescription": "<div><strong style=\"font-size: 16px;\">Base Salary Range</strong></div>\n<div>&nbsp;</div>\n<div><span style=\"font-size: 16px;\">Pay has three parts at Globex: salary, stock and an annual bonus. The listed range covers base salary only and varies by location and level.</span></div>",
+    "salaryDescriptionPlain": "Base Salary Range\n\n \n\nPay has three parts at Globex: salary, stock and an annual bonus. The listed range covers base salary only and varies by location and level.\n"
+  },
+  {
+    "additionalPlain": "$30 per hour.\n \nThis is a contract position through a staffing vendor, who offers its own benefits.\n",
+    "additional": "<div>$30 per hour.</div><div>&nbsp;</div><div>This is a contract position through a staffing vendor, who offers its own benefits.</div>",
+    "categories": {
+      "commitment": "Contract",
+      "department": "Software",
+      "location": "Austin, TX",
+      "team": "Embedded",
+      "allLocations": [
+        "Austin, TX",
+        "Boston, MA",
+        "Seattle, WA"
+      ]
+    },
+    "createdAt": 1792775651000,
+    "descriptionPlain": "Join the embedded team for six months and own a diagnostics project end to end.\n",
+    "description": "<p>Join the embedded team for six months and own a diagnostics project end to end.</p>",
+    "id": "9b0c1d2e-3f4a-4b5c-8d6e-7f8a9b0c1d2e",
+    "lists": [
+      {
+        "text": "Program requirements",
+        "content": "<div>\n\n<li>\n<p>Enrolled in a B.S. or M.S. program</p>\n</li>\n<li>\n<p>At least 20 hours a week</p>\n</li>\n</div>"
+      }
+    ],
+    "text": "Firmware Engineer, Student Worker",
+    "country": "US",
+    "workplaceType": "hybrid",
+    "opening": "",
+    "openingPlain": "",
+    "descriptionBody": "<p>Join the embedded team for six months and own a diagnostics project end to end.</p>",
+    "descriptionBodyPlain": "Join the embedded team for six months and own a diagnostics project end to end.\n",
+    "hostedUrl": "https://jobs.lever.co/globex/9b0c1d2e-3f4a-4b5c-8d6e-7f8a9b0c1d2e",
+    "applyUrl": "https://jobs.lever.co/globex/9b0c1d2e-3f4a-4b5c-8d6e-7f8a9b0c1d2e/apply"
+  },
+  {
+    "additionalPlain": "",
+    "additional": "",
+    "categories": {
+      "commitment": "Full-time",
+      "department": "Software",
+      "location": "Boston, MA",
+      "team": "Systems",
+      "allLocations": [
+        "Boston, MA",
+        "Seattle, WA"
+      ]
+    },
+    "createdAt": 1791500000000,
+    "descriptionPlain": "Make the onboard runtime fast and predictable: scheduling, memory and kernels.\n",
+    "description": "<p>Make the onboard runtime fast and predictable: scheduling, memory and kernels.</p>",
+    "id": "1d2e3f4a-5b6c-4d7e-9f80-a1b2c3d4e5f6",
+    "lists": [],
+    "text": "Staff Software Engineer - GPU Runtime",
+    "country": "US",
+    "workplaceType": "hybrid",
+    "opening": "",
+    "openingPlain": "",
+    "descriptionBody": "<p>Make the onboard runtime fast and predictable: scheduling, memory and kernels.</p>",
+    "descriptionBodyPlain": "Make the onboard runtime fast and predictable: scheduling, memory and kernels.\n",
+    "hostedUrl": "https://jobs.lever.co/globex/1d2e3f4a-5b6c-4d7e-9f80-a1b2c3d4e5f6",
+    "applyUrl": "https://jobs.lever.co/globex/1d2e3f4a-5b6c-4d7e-9f80-a1b2c3d4e5f6/apply",
+    "salaryRange": {
+      "min": 290000,
+      "max": 322000,
+      "currency": "USD",
+      "interval": "bi-week-salary"
+    }
+  },
+  {
+    "additionalPlain": "About Globex\nGlobex makes industrial robots that sort, pack and ship parts for mid-sized factories. We’re 600 people across four offices.\n",
+    "additional": "<div><b>About Globex</b></div><div>Globex makes industrial robots that sort, pack and ship parts for mid-sized factories. We&rsquo;re 600 people across four offices.</div>",
+    "categories": {
+      "commitment": "Full-time",
+      "department": "Marketing",
+      "location": "Remote - US",
+      "team": "Developer Relations",
+      "allLocations": [
+        "Remote - US"
+      ]
+    },
+    "createdAt": 1792000000000,
+    "descriptionPlain": "Teach factory engineers to program Globex robots: write guides, give talks and answer questions at devrel@example.com.\n",
+    "description": "<p>Teach factory engineers to program Globex robots: write guides, give talks and answer questions at <a href=\"mailto:devrel@example.com\">devrel@example.com</a>.</p>",
+    "id": "2e3f4a5b-6c7d-4e8f-a091-b2c3d4e5f607",
+    "lists": [
+      {
+        "text": "You might be a fit if",
+        "content": "<div>\n\n<li>\n<p>You&rsquo;ve shipped developer docs people love</p>\n</li>\n</div>"
+      }
+    ],
+    "text": "Developer Advocate",
+    "country": "US",
+    "workplaceType": "remote",
+    "opening": "",
+    "openingPlain": "",
+    "descriptionBody": "<p>Teach factory engineers to program Globex robots: write guides, give talks and answer questions at <a href=\"mailto:devrel@example.com\">devrel@example.com</a>.</p>",
+    "descriptionBodyPlain": "Teach factory engineers to program Globex robots: write guides, give talks and answer questions at devrel@example.com.\n",
+    "hostedUrl": "https://jobs.lever.co/globex/2e3f4a5b-6c7d-4e8f-a091-b2c3d4e5f607",
+    "applyUrl": "https://jobs.lever.co/globex/2e3f4a5b-6c7d-4e8f-a091-b2c3d4e5f607/apply"
+  }
+]

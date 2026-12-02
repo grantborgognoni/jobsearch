@@ -1,0 +1,18 @@
+#!/usr/bin/env -S python3 -I
+"""Run the jobsearch CLI from the plugin folder, with no install step."""
+
+import sys
+from pathlib import Path
+
+if sys.version_info < (3, 11):
+    sys.exit(
+        f"jobsearch needs Python 3.11 or newer, and python3 here is {sys.version.split()[0]}. "
+        "Install a newer one from https://www.python.org/downloads/ or with `brew install python`."
+    )
+
+# Make the bundled package importable no matter where the plugin is installed.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from jobsearch.cli import main  # noqa: E402
+
+sys.exit(main())

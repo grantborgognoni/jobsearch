@@ -1,0 +1,31 @@
+{
+  "jobPostingInfo": {
+    "id": "0a1b2c3d4e5f60718293a4b5c6d7e8f9",
+    "title": "Senior Software Engineer, Payments",
+    "jobDescription": "<p><b>About Initech</b></p><p>Initech builds payment software for 200&#43; banks.</p><ul><li>Design and run payment services</li><li>Mentor engineers</li></ul><p>The base pay range for this role is $150,000 - $190,000 per year.</p>",
+    "location": "Austin, TX",
+    "additionalLocations": [
+      "Remote - USA"
+    ],
+    "postedOn": "Posted 3 Days Ago",
+    "startDate": "2026-11-28",
+    "timeType": "Full time",
+    "remoteType": "Hybrid",
+    "jobReqId": "R10001",
+    "jobPostingId": "Senior-Software-Engineer-Payments_R10001",
+    "jobPostingSiteId": "External",
+    "country": {
+      "descriptor": "United States of America",
+      "id": "c0ffee01"
+    },
+    "canApply": true,
+    "posted": true,
+    "externalUrl": "https://initech.wd5.myworkdayjobs.com/External/job/Austin-TX/Senior-Software-Engineer-Payments_R10001"
+  },
+  "hiringOrganization": {
+    "name": "Initech Holdings LLC",
+    "url": ""
+  },
+  "similarJobs": [],
+  "userAuthenticated": false
+}

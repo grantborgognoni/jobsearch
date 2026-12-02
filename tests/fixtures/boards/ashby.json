@@ -1,0 +1,461 @@
+{
+  "apiVersion": "1",
+  "jobs": [
+    {
+      "id": "c1a2b3c4-d5e6-4f70-8192-a3b4c5d6e7f8",
+      "title": " Software Engineer, Security",
+      "department": "Engineering",
+      "team": "Backend",
+      "employmentType": "FullTime",
+      "location": "New York, NY (HQ)",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "Remote (Canada)",
+          "address": {
+            "postalAddress": {}
+          }
+        },
+        {
+          "location": "Remote (US)",
+          "address": {
+            "postalAddress": {}
+          }
+        },
+        {
+          "location": "Miami, FL",
+          "address": {
+            "postalAddress": {}
+          }
+        }
+      ],
+      "publishedAt": "2026-04-07T17:12:35.753+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Hybrid",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "USA"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/hooli/c1a2b3c4-d5e6-4f70-8192-a3b4c5d6e7f8",
+      "applyUrl": "https://jobs.ashbyhq.com/hooli/c1a2b3c4-d5e6-4f70-8192-a3b4c5d6e7f8/application",
+      "descriptionHtml": "<h1><strong>About Hooli</strong></h1><p style=\"min-height:1.5em\">Hooli makes search and messaging tools for small businesses. We&rsquo;re 400 people and growing.</p><h2><strong>What you&rsquo;ll do</strong></h2><ul><li><p style=\"min-height:1.5em\">Harden our auth &amp; secrets services</p></li><li><p style=\"min-height:1.5em\">Run threat models with product teams</p></li></ul><p style=\"min-height:1.5em\">The salary range for this role is $211,400 – $290,600, plus equity.</p>",
+      "descriptionPlain": "About Hooli\nHooli makes search and messaging tools for small businesses. We’re 400 people and growing.\nWhat you’ll do\nHarden our auth & secrets services\n\nRun threat models with product teams\n\nThe salary range for this role is $211,400 – $290,600, plus equity.\n",
+      "compensation": {
+        "compensationTierSummary": "$211.4K – $290.6K • Offers Equity",
+        "scrapeableCompensationSalarySummary": "$211.4K - $290.6K",
+        "compensationTiers": [
+          {
+            "id": "9e1f0000-0000-4000-8000-000000000001",
+            "tierSummary": "$211.4K – $290.6K • Offers Equity",
+            "title": null,
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000000",
+                "summary": "Offers Equity",
+                "compensationType": "EquityPercentage",
+                "interval": "NONE",
+                "currencyCode": null,
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000001",
+                "summary": "$211.4K – $290.6K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 211400,
+                "maxValue": 290600
+              }
+            ]
+          }
+        ],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "d2b3c4d5-e6f7-4081-92a3-b4c5d6e7f809",
+      "title": "Account Executive, Strategic",
+      "department": "Sales",
+      "team": "Sales",
+      "employmentType": "FullTime",
+      "location": "San Francisco, CA",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [],
+      "publishedAt": "2026-10-02T15:00:00.000+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Hybrid",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "USA"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/hooli/d2b3c4d5-e6f7-4081-92a3-b4c5d6e7f809",
+      "applyUrl": "https://jobs.ashbyhq.com/hooli/d2b3c4d5-e6f7-4081-92a3-b4c5d6e7f809/application",
+      "descriptionHtml": "<h1><strong>About Hooli</strong></h1><p style=\"min-height:1.5em\">Hooli makes search and messaging tools for small businesses. We&rsquo;re 400 people and growing.</p><p style=\"min-height:1.5em\">Close new business with our largest customers.</p>",
+      "descriptionPlain": "About Hooli\nHooli makes search and messaging tools for small businesses. We’re 400 people and growing.\nClose new business with our largest customers.\n",
+      "compensation": {
+        "compensationTierSummary": "OTE $425K • Offers Equity • Offers Commission / OTE $383K • Offers Equity • Offers Commission",
+        "scrapeableCompensationSalarySummary": "$383K - $425K",
+        "compensationTiers": [
+          {
+            "id": "9e1f0000-0000-4000-8000-000000000002",
+            "tierSummary": "OTE $425K • Offers Equity • Offers Commission",
+            "title": "SF/NY",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000000",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000001",
+                "summary": "Offers Commission",
+                "compensationType": "Commission",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000002",
+                "summary": "$425K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 425000,
+                "maxValue": 425000
+              }
+            ]
+          },
+          {
+            "id": "9e1f0000-0000-4000-8000-000000000003",
+            "tierSummary": "OTE $383K • Offers Equity • Offers Commission",
+            "title": "Nationwide",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000000",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000001",
+                "summary": "Offers Commission",
+                "compensationType": "Commission",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000002",
+                "summary": "$383K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 383000,
+                "maxValue": 383000
+              }
+            ]
+          }
+        ],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "e3c4d5e6-f708-4192-a3b4-c5d6e7f8091a",
+      "title": "Account Director, Enterprise",
+      "department": "Go To Market",
+      "team": "Sales",
+      "employmentType": "FullTime",
+      "location": "San Francisco",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "Seattle",
+          "address": {
+            "postalAddress": {}
+          }
+        },
+        {
+          "location": "US - Remote",
+          "address": {
+            "postalAddress": {}
+          }
+        }
+      ],
+      "publishedAt": "2026-09-03T18:00:00.000+00:00",
+      "isListed": true,
+      "isRemote": null,
+      "workplaceType": null,
+      "address": {
+        "postalAddress": {
+          "addressCountry": "USA"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/hooli/e3c4d5e6-f708-4192-a3b4-c5d6e7f8091a",
+      "applyUrl": "https://jobs.ashbyhq.com/hooli/e3c4d5e6-f708-4192-a3b4-c5d6e7f8091a/application",
+      "descriptionHtml": "<h1><strong>About Hooli</strong></h1><p style=\"min-height:1.5em\">Hooli makes search and messaging tools for small businesses. We&rsquo;re 400 people and growing.</p><p style=\"min-height:1.5em\">Own five strategic accounts and their growth plans.</p><p style=\"min-height:1.5em\">Achieving revenue targets &gt;$1M per year for 3+ years.</p>",
+      "descriptionPlain": "About Hooli\nHooli makes search and messaging tools for small businesses. We’re 400 people and growing.\nOwn five strategic accounts and their growth plans.\nAchieving revenue targets >$1M per year for 3+ years.\n",
+      "compensation": {
+        "compensationTierSummary": "$200K • Offers Equity • $200K Commission / $176K – $350K • Offers Equity • Offers Commission",
+        "scrapeableCompensationSalarySummary": "$176K - $350K",
+        "compensationTiers": [
+          {
+            "id": "9e1f0000-0000-4000-8000-000000000004",
+            "tierSummary": "$200K • Offers Equity • $200K Commission",
+            "title": "San Francisco, New York, Seattle",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000000",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000001",
+                "summary": "$200K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 200000,
+                "maxValue": 200000
+              },
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000002",
+                "summary": "$200K",
+                "compensationType": "Commission",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 200000,
+                "maxValue": 200000
+              }
+            ]
+          },
+          {
+            "id": "9e1f0000-0000-4000-8000-000000000005",
+            "tierSummary": "$176K – $350K • Offers Equity • Offers Commission",
+            "title": "Remote - US",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000000",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              },
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000001",
+                "summary": "$176K – $350K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 176000,
+                "maxValue": 350000
+              },
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000002",
+                "summary": "Offers Commission",
+                "compensationType": "Commission",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              }
+            ]
+          }
+        ],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "f4d5e6f7-0819-42a3-b4c5-d6e7f8091a2b",
+      "title": "Recruiting Coordinator (Contract)",
+      "department": "People",
+      "team": "Recruiting",
+      "employmentType": "FullTime",
+      "location": "San Francisco",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "New York City",
+          "address": {
+            "postalAddress": {}
+          }
+        }
+      ],
+      "publishedAt": "2026-11-18T20:31:00.000+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Hybrid",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "USA"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/hooli/f4d5e6f7-0819-42a3-b4c5-d6e7f8091a2b",
+      "applyUrl": "https://jobs.ashbyhq.com/hooli/f4d5e6f7-0819-42a3-b4c5-d6e7f8091a2b/application",
+      "descriptionHtml": "<h1><strong>About Hooli</strong></h1><p style=\"min-height:1.5em\">Hooli makes search and messaging tools for small businesses. We&rsquo;re 400 people and growing.</p><p style=\"min-height:1.5em\">Schedule interviews and keep candidates informed.</p>",
+      "descriptionPlain": "About Hooli\nHooli makes search and messaging tools for small businesses. We’re 400 people and growing.\nSchedule interviews and keep candidates informed.\n",
+      "compensation": {
+        "compensationTierSummary": "$57.50 – $70 per hour",
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [
+          {
+            "id": "9e1f0000-0000-4000-8000-000000000006",
+            "tierSummary": "$57.50 – $70 per hour",
+            "title": null,
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000000",
+                "summary": "$57.50 – $70 per hour",
+                "compensationType": "Salary",
+                "interval": "1 HOUR",
+                "currencyCode": "USD",
+                "minValue": 57.5,
+                "maxValue": 70
+              }
+            ]
+          }
+        ],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "a5e6f708-192a-43b4-c5d6-e7f8091a2b3c",
+      "title": "Research Engineer, Ranking",
+      "department": "Research",
+      "team": "Search",
+      "employmentType": "FullTime",
+      "location": "London, UK",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [],
+      "publishedAt": "2026-08-14T09:00:00.000+00:00",
+      "isListed": true,
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "USA"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/hooli/a5e6f708-192a-43b4-c5d6-e7f8091a2b3c",
+      "applyUrl": "https://jobs.ashbyhq.com/hooli/a5e6f708-192a-43b4-c5d6-e7f8091a2b3c/application",
+      "descriptionHtml": "<h1><strong>About Hooli</strong></h1><p style=\"min-height:1.5em\">Hooli makes search and messaging tools for small businesses. We&rsquo;re 400 people and growing.</p><p style=\"min-height:1.5em\">Improve how Hooli Search ranks local results.</p>",
+      "descriptionPlain": "About Hooli\nHooli makes search and messaging tools for small businesses. We’re 400 people and growing.\nImprove how Hooli Search ranks local results.\n",
+      "compensation": {
+        "compensationTierSummary": "£194K – £280K • Offers Equity",
+        "scrapeableCompensationSalarySummary": "£194K - £280K",
+        "compensationTiers": [
+          {
+            "id": "9e1f0000-0000-4000-8000-000000000007",
+            "tierSummary": "£194K – £280K • Offers Equity",
+            "title": "London",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000000",
+                "summary": "£194K – £280K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "GBP",
+                "minValue": 194000,
+                "maxValue": 280000
+              },
+              {
+                "id": "9e1f0000-0000-4000-9000-000000000001",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "GBP",
+                "minValue": null,
+                "maxValue": null
+              }
+            ]
+          }
+        ],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "b6f70819-2a3b-44c5-d6e7-f8091a2b3c4d",
+      "title": "Product Designer",
+      "department": "Design",
+      "team": "Design",
+      "employmentType": "FullTime",
+      "location": "Remote (US)",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [],
+      "publishedAt": "2026-11-25T16:45:00.000+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": null,
+      "address": {
+        "postalAddress": {
+          "addressCountry": "USA"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/hooli/b6f70819-2a3b-44c5-d6e7-f8091a2b3c4d",
+      "applyUrl": "https://jobs.ashbyhq.com/hooli/b6f70819-2a3b-44c5-d6e7-f8091a2b3c4d/application",
+      "descriptionHtml": "<h1><strong>About Hooli</strong></h1><p style=\"min-height:1.5em\">Hooli makes search and messaging tools for small businesses. We&rsquo;re 400 people and growing.</p><p style=\"min-height:1.5em\">Design the messaging app&rsquo;s inbox and search.</p>",
+      "descriptionPlain": "About Hooli\nHooli makes search and messaging tools for small businesses. We’re 400 people and growing.\nDesign the messaging app’s inbox and search.\n",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "0718192a-3b4c-45d6-e7f8-091a2b3c4d5e",
+      "title": "Internal Tools Engineer",
+      "department": "Engineering",
+      "team": "Platform",
+      "employmentType": "FullTime",
+      "location": "New York, NY (HQ)",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [],
+      "publishedAt": "2026-11-30T12:00:00.000+00:00",
+      "isListed": false,
+      "isRemote": true,
+      "workplaceType": "Hybrid",
+      "address": {
+        "postalAddress": {
+          "addressCountry": "USA"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/hooli/0718192a-3b4c-45d6-e7f8-091a2b3c4d5e",
+      "applyUrl": "https://jobs.ashbyhq.com/hooli/0718192a-3b4c-45d6-e7f8-091a2b3c4d5e/application",
+      "descriptionHtml": "<h1><strong>About Hooli</strong></h1><p style=\"min-height:1.5em\">Hooli makes search and messaging tools for small businesses. We&rsquo;re 400 people and growing.</p><p style=\"min-height:1.5em\">Reachable by link only, for a referral.</p>",
+      "descriptionPlain": "About Hooli\nHooli makes search and messaging tools for small businesses. We’re 400 people and growing.\nReachable by link only, for a referral.\n",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    }
+  ]
+}

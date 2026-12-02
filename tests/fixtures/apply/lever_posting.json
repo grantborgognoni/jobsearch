@@ -1,0 +1,47 @@
+{
+  "additionalPlain": "About Globex\nGlobex makes industrial robots that sort, pack and ship parts for mid-sized factories. We\u2019re 600 people across four offices.\n",
+  "additional": "<div><b>About Globex</b></div><div>Globex makes industrial robots that sort, pack and ship parts for mid-sized factories. We&rsquo;re 600 people across four offices.</div>",
+  "categories": {
+    "commitment": "Full-time",
+    "department": "Software",
+    "location": "Austin, TX",
+    "team": "Autonomy",
+    "allLocations": [
+      "Austin, TX",
+      "Boston, MA",
+      "Seattle, WA",
+      "Denver, CO"
+    ]
+  },
+  "createdAt": 1792604051949,
+  "descriptionPlain": "Globex robots pick parts they have never seen before. You\u2019ll train the perception models that make that work & ship them to the fleet.\n",
+  "description": "<p>Globex robots pick parts they have never seen before. You&rsquo;ll train the perception models that make that work &amp; ship them to the fleet.</p>",
+  "id": "3f1c2a9e-8b4d-4e6f-9a01-2b3c4d5e6f70",
+  "lists": [
+    {
+      "text": "In this role, you will...",
+      "content": "<div>\n\n<li>\n<p>Train and evaluate detection models on factory data</p>\n</li>\n<li>\n<p>Profile inference on the robot&rsquo;s onboard GPU</p>\n</li>\n</div>"
+    },
+    {
+      "text": "Qualifications",
+      "content": "<div>\n\n<li>\n<p>3+ years building ML systems</p>\n</li>\n<li>\n<p>Strong Python and C++</p>\n</li>\n</div>"
+    }
+  ],
+  "text": "Machine Learning Engineer - Perception",
+  "country": "US",
+  "workplaceType": "hybrid",
+  "opening": "",
+  "openingPlain": "",
+  "descriptionBody": "<p>Globex robots pick parts they have never seen before. You&rsquo;ll train the perception models that make that work &amp; ship them to the fleet.</p>",
+  "descriptionBodyPlain": "Globex robots pick parts they have never seen before. You\u2019ll train the perception models that make that work & ship them to the fleet.\n",
+  "hostedUrl": "https://jobs.lever.co/globex/3f1c2a9e-8b4d-4e6f-9a01-2b3c4d5e6f70",
+  "applyUrl": "https://jobs.lever.co/globex/3f1c2a9e-8b4d-4e6f-9a01-2b3c4d5e6f70/apply",
+  "salaryRange": {
+    "min": 254000,
+    "max": 305000,
+    "currency": "USD",
+    "interval": "per-year-salary"
+  },
+  "salaryDescription": "<div><strong style=\"font-size: 16px;\">Base Salary Range</strong></div>\n<div>&nbsp;</div>\n<div><span style=\"font-size: 16px;\">Pay has three parts at Globex: salary, stock and an annual bonus. The listed range covers base salary only and varies by location and level.</span></div>",
+  "salaryDescriptionPlain": "Base Salary Range\n\n\u00a0\n\nPay has three parts at Globex: salary, stock and an annual bonus. The listed range covers base salary only and varies by location and level.\n"
+}

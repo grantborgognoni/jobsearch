@@ -1,0 +1,199 @@
+{
+  "total": 23,
+  "jobPostings": [
+    {
+      "title": "Senior Software Engineer, Payments",
+      "externalPath": "/job/Austin-TX/Senior-Software-Engineer-Payments_R10001",
+      "locationsText": "Austin, TX",
+      "postedOn": "Posted 3 Days Ago",
+      "bulletFields": [
+        "R10001"
+      ]
+    },
+    {
+      "title": "Account Executive, Mid-Market",
+      "externalPath": "/job/Chicago-IL/Account-Executive-Mid-Market_R10002",
+      "locationsText": "Chicago, IL",
+      "postedOn": "Posted 3 Days Ago",
+      "bulletFields": [
+        "R10002"
+      ]
+    },
+    {
+      "title": "Data Engineer",
+      "externalPath": "/job/Remote-USA/Data-Engineer_R10003",
+      "locationsText": "Remote - USA",
+      "postedOn": "Posted 3 Days Ago",
+      "bulletFields": [
+        "R10003"
+      ]
+    },
+    {
+      "title": "Payroll Specialist",
+      "externalPath": "/job/Columbus-OH/Payroll-Specialist_R10004",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 3 Days Ago",
+      "bulletFields": [
+        "R10004"
+      ]
+    },
+    {
+      "title": "Software Engineer Intern",
+      "externalPath": "/job/Austin-TX/Software-Engineer-Intern_R10005",
+      "locationsText": "Austin, TX",
+      "postedOn": "Posted 3 Days Ago",
+      "bulletFields": [
+        "R10005"
+      ]
+    },
+    {
+      "title": "Site Reliability Engineer",
+      "externalPath": "/job/Denver-CO/Site-Reliability-Engineer_R10006",
+      "locationsText": "3 Locations",
+      "postedOn": "Posted 3 Days Ago",
+      "bulletFields": [
+        "R10006"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 1",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-1_R20001",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20001"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 2",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-2_R20002",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20002"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 3",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-3_R20003",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20003"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 4",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-4_R20004",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20004"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 5",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-5_R20005",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20005"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 6",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-6_R20006",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20006"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 7",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-7_R20007",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20007"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 8",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-8_R20008",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20008"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 9",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-9_R20009",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20009"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 10",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-10_R20010",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20010"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 11",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-11_R20011",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20011"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 12",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-12_R20012",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20012"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 13",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-13_R20013",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20013"
+      ]
+    },
+    {
+      "title": "Warehouse Associate 14",
+      "externalPath": "/job/Columbus-OH/Warehouse-Associate-14_R20014",
+      "locationsText": "Columbus, OH",
+      "postedOn": "Posted 30+ Days Ago",
+      "bulletFields": [
+        "R20014"
+      ]
+    }
+  ],
+  "facets": [
+    {
+      "facetParameter": "locationCountry",
+      "descriptor": "Country",
+      "values": [
+        {
+          "descriptor": "United States of America",
+          "id": "c0ffee01",
+          "count": 23
+        }
+      ]
+    }
+  ],
+  "userAuthenticated": false
+}

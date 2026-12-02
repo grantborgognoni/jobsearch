@@ -1,0 +1,23 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what happened instead. Leave out personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `jobsearch doctor`
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `jobsearch --version` and `claude --version`, and your OS
+    validations:
+      required: true

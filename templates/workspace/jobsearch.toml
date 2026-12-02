@@ -1,0 +1,82 @@
+# Preferences for your job search. `jobsearch doctor` checks this file.
+# Everything here is yours to change. Unknown keys are reported as likely typos.
+version = 1
+
+[search]
+# The titles you want, plus the variants setup proposed. A title matches when
+# an entry appears in it as a phrase: "Software Engineer" matches "Senior
+# Software Engineer, Payments". Claude judges looser matches, where the words
+# are all there but not together. Start an entry with "=" to match only the
+# phrase. Case, punctuation, plurals and "Sr." for "Senior" don't matter. Add
+# abbreviations such as "SRE" as their own entries.
+titles = []
+# Roles whose titles contain any of these words are dropped.
+exclude_title_words = []
+# Lowest base pay you'll consider, per year, in `currency`. 0 turns the filter off.
+pay_floor = 0
+currency = "USD"
+# Keep roles that don't list pay, so the pay filter can't hide them.
+keep_unlisted_pay = true
+
+[location]
+# Where you live and where you'd work are separate settings. Living in Ohio
+# doesn't mean you'd take an office job anywhere in Ohio.
+
+# The country you live and can work in, as a name or code: "US", "Canada", "UK".
+country = "US"
+
+# Where you live: your state or province, such as "OH" or "Ontario", and
+# optionally your metro area, such as "Columbus". Remote roles limited to
+# certain states, such as "Remote - TX or FL", are kept only if your state is
+# one of them. Remote roles tied to a city, such as "Remote - Chicago", mean
+# living near it: they're kept for your home metro. With no home region, a
+# state-limited remote role is kept with a note to check.
+home_region = ""
+home_metro = ""
+
+# Where you'd work on-site or hybrid. On-site and hybrid roles are kept only in
+# these metro areas, such as ["Austin", "Boston"], or anywhere in these whole
+# states or provinces you'd commute within, such as ["NJ"]. A metro the plugin
+# doesn't know is matched by name. Leave both empty for remote roles only.
+metros = []
+regions = []
+
+# Which remote roles to keep:
+#   "country"  remote roles open in your country, checked against home_region
+#   "anywhere" every remote role, wherever it's open
+#   "none"     no remote roles, including ones tied to a city
+remote = "country"
+
+# A location the plugin can't place, such as a small town it doesn't know, or a
+# remote role that doesn't say where it's open, is held back until Claude looks
+# it up. The answers are saved in learned.toml, where you can read and correct
+# them, and apply to every later search.
+
+[companies]
+# Companies to search first, and companies to never show.
+targets = []
+skip = []
+# Also search the plugin's list of tech companies. Companies you add with
+# `jobsearch add-company` are always searched.
+use_seed_list = true
+
+[limits]
+# Open applications at one company at a time.
+applications_per_company = 2
+
+[linkedin]
+# Claude reads LinkedIn job searches and postings in your own signed-in browser,
+# at a person's pace, and never clicks or types on LinkedIn. Off unless you turn
+# it on in setup.
+browsing = false
+
+[apply]
+# Claude fills in each application form in your own browser from the resume and
+# answers you approved, and submits it only when you name that application.
+# Set to false to fill in forms yourself from the prepared files.
+form_filling = true
+# Claude always ticks acknowledgments such as "I have read the privacy notice".
+# Set to true to have it also tick agreements, authorizations and opt-ins, such
+# as arbitration, a background check or marketing email. Otherwise it leaves
+# those boxes for you.
+tick_agreements = false

@@ -1,0 +1,242 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/initech/jobs/4012345",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 1012345,
+      "location": {
+        "name": "New York, NY; San Francisco, CA"
+      },
+      "metadata": null,
+      "id": 4012345,
+      "updated_at": "2026-11-20T09:15:00-05:00",
+      "requisition_id": "REQ-2345",
+      "title": "Senior Software Engineer, Payments",
+      "company_name": "Initech",
+      "first_published": "2026-11-12T11:40:13-05:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Initech builds back-office software for mid-sized banks. Our TPS platform files, routes and reconciles more than 40 million reports a month, and we&amp;rsquo;re growing the team that keeps it fast and boring in the best way.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;h2&gt;&lt;strong&gt;The team you&amp;rsquo;ll join&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;Payments moves money between Initech customers and their correspondents. You&amp;rsquo;ll own the services that batch, settle &amp;amp; reconcile those transfers.&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;What you&amp;rsquo;ll do&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Design and run the settlement pipeline, from &amp;quot;submitted&amp;quot; to &amp;quot;cleared&amp;quot;.&lt;/li&gt;\n&lt;li&gt;Keep p99 latency on the ledger API &amp;lt; 50&amp;nbsp;ms.&lt;/li&gt;\n&lt;li&gt;Mentor two to four engineers and review their designs.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;Initech has raised $50M from investors to grow this team.&lt;/p&gt;&lt;div class=&quot;content-pay-transparency&quot;&gt;&lt;div class=&quot;pay-input&quot;&gt;&lt;div class=&quot;description&quot;&gt;&lt;p&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;The actual base pay depends on skills and experience. This role may also be eligible for a bonus, equity and benefits.&amp;nbsp;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;title&quot;&gt;Pay Range&lt;/div&gt;&lt;div class=&quot;pay-range&quot;&gt;&lt;span&gt;$168,000&lt;/span&gt;&lt;span class=&quot;divider&quot;&gt;&amp;mdash;&lt;/span&gt;&lt;span&gt;$203,000 USD&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Reasonable Accommodations:&lt;/strong&gt; We provide reasonable accommodations throughout the hiring process. Email &lt;a href=&quot;mailto:accommodations@example.com&quot;&gt;accommodations@example.com&lt;/a&gt; to ask for one.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;",
+      "departments": [
+        {
+          "id": 40022,
+          "name": "Research & Development",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 7013,
+          "name": "United States",
+          "location": "United States",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/initech/jobs/4012346",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 1012346,
+      "location": {
+        "name": "United States"
+      },
+      "metadata": null,
+      "id": 4012346,
+      "updated_at": "2026-12-01T02:45:00-05:00",
+      "requisition_id": "REQ-2346",
+      "title": "Legal Intern, Tax",
+      "company_name": "Initech",
+      "first_published": "2026-12-01T02:45:00-05:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Initech builds back-office software for mid-sized banks. Our TPS platform files, routes and reconciles more than 40 million reports a month, and we&amp;rsquo;re growing the team that keeps it fast and boring in the best way.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;p&gt;Spend the summer with Initech&amp;rsquo;s tax team, working on indirect tax and filings across the states where our customers operate.&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;\n&lt;p&gt;Research state tax questions and write short memos.&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Support the quarterly filing calendar.&lt;/p&gt;\n&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;How we&amp;rsquo;ll take care of you:&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Currency:&lt;/strong&gt; USD&amp;nbsp; &amp;nbsp; &lt;strong&gt;Pay rate:&lt;/strong&gt; $48.00 per hour&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Reasonable Accommodations:&lt;/strong&gt; We provide reasonable accommodations throughout the hiring process. Email &lt;a href=&quot;mailto:accommodations@example.com&quot;&gt;accommodations@example.com&lt;/a&gt; to ask for one.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;",
+      "departments": [
+        {
+          "id": 40006,
+          "name": "Intern",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 7013,
+          "name": "United States",
+          "location": "United States",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/initech/jobs/4012347",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 1012347,
+      "location": {
+        "name": "London, United Kingdom"
+      },
+      "metadata": null,
+      "id": 4012347,
+      "updated_at": "2026-11-02T10:00:00-05:00",
+      "requisition_id": "REQ-2347",
+      "title": "Engineering Manager, Platform",
+      "company_name": "Initech",
+      "first_published": "2026-01-23T11:33:08-05:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Initech builds back-office software for mid-sized banks. Our TPS platform files, routes and reconciles more than 40 million reports a month, and we&amp;rsquo;re growing the team that keeps it fast and boring in the best way.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;p&gt;Lead the platform group in London: build tooling, deploys and the internal developer portal. You&amp;rsquo;ll manage six engineers and partner with Product &amp;amp; Security.&lt;/p&gt;&lt;div class=&quot;content-pay-transparency&quot;&gt;&lt;div class=&quot;pay-input&quot;&gt;&lt;div class=&quot;description&quot;&gt;&lt;p&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;The actual base pay depends on skills and experience. This role may also be eligible for a bonus, equity and benefits.&amp;nbsp;&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;title&quot;&gt;UK Annual Pay Range&lt;/div&gt;&lt;div class=&quot;pay-range&quot;&gt;&lt;span&gt;&amp;pound;120,000&lt;/span&gt;&lt;span class=&quot;divider&quot;&gt;&amp;mdash;&lt;/span&gt;&lt;span&gt;&amp;pound;150,000 GBP&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Reasonable Accommodations:&lt;/strong&gt; We provide reasonable accommodations throughout the hiring process. Email &lt;a href=&quot;mailto:accommodations@example.com&quot;&gt;accommodations@example.com&lt;/a&gt; to ask for one.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;",
+      "departments": [
+        {
+          "id": 40020,
+          "name": "Software Engineering",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 7022,
+          "name": "London, United Kingdom",
+          "location": "London, United Kingdom",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/initech/jobs/4012348",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 1012348,
+      "location": {
+        "name": "Gurugram, India"
+      },
+      "metadata": null,
+      "id": 4012348,
+      "updated_at": "2026-11-26T08:29:21-05:00",
+      "requisition_id": "REQ-2348",
+      "title": "Support Operations Lead",
+      "company_name": "Initech",
+      "first_published": "2026-11-26T08:29:21-05:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Initech builds back-office software for mid-sized banks. Our TPS platform files, routes and reconciles more than 40 million reports a month, and we&amp;rsquo;re growing the team that keeps it fast and boring in the best way.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;p&gt;Run the support floor for our APAC customers. You&amp;rsquo;ll plan staffing, write the playbooks and report on quality every week.&lt;/p&gt;\n&lt;ul&gt;&lt;li&gt;5+ years leading support teams&lt;/li&gt;&lt;li&gt;Comfort with ticketing tools and SQL&lt;/li&gt;&lt;/ul&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Reasonable Accommodations:&lt;/strong&gt; We provide reasonable accommodations throughout the hiring process. Email &lt;a href=&quot;mailto:accommodations@example.com&quot;&gt;accommodations@example.com&lt;/a&gt; to ask for one.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;",
+      "departments": [
+        {
+          "id": 40010,
+          "name": "Operations",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 7015,
+          "name": "Gurugram, India",
+          "location": "Gurugram, India",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/initech/jobs/4012349",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 1012349,
+      "location": {
+        "name": "Remote - USA"
+      },
+      "metadata": null,
+      "id": 4012349,
+      "updated_at": "2026-10-20T19:45:42-04:00",
+      "requisition_id": "REQ-2349",
+      "title": "Machine Learning Engineer, Fraud",
+      "company_name": "Initech",
+      "first_published": null,
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Initech builds back-office software for mid-sized banks. Our TPS platform files, routes and reconciles more than 40 million reports a month, and we&amp;rsquo;re growing the team that keeps it fast and boring in the best way.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;&lt;p&gt;Build the models that flag suspicious reports before they reach a bank&amp;rsquo;s review queue. This role is remote within the United States.&lt;/p&gt;\n&lt;p&gt;The base salary range for this role is $162,000 to $186,000 per year.&lt;/p&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: helvetica, arial, sans-serif; font-size: 12pt;&quot;&gt;&lt;strong&gt;Reasonable Accommodations:&lt;/strong&gt; We provide reasonable accommodations throughout the hiring process. Email &lt;a href=&quot;mailto:accommodations@example.com&quot;&gt;accommodations@example.com&lt;/a&gt; to ask for one.&lt;/span&gt;&lt;/p&gt;&lt;/div&gt;",
+      "departments": [
+        {
+          "id": 40020,
+          "name": "Software Engineering",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 7013,
+          "name": "United States",
+          "location": "United States",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    }
+  ],
+  "meta": {
+    "total": 5
+  }
+}

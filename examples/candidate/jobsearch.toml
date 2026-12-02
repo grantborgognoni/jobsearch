@@ -1,0 +1,30 @@
+# Avery Quinn's preferences. Fictional.
+version = 1
+
+[search]
+titles = [
+  "Software Engineer",
+  "Backend Engineer",
+  "Software Developer",
+  "Platform Engineer",
+  "Payments Engineer",
+  "Billing Engineer",
+]
+exclude_title_words = ["intern", "principal", "director"]
+pay_floor = 160000
+currency = "USD"
+keep_unlisted_pay = true
+
+[location]
+country = "US"
+home_region = "OH"
+home_metro = "Columbus"
+metros = ["Columbus"]
+regions = []
+remote = "country"
+
+[companies]
+targets = ["Hooli"]
+skip = ["Initech"]
+use_seed_list = true
+

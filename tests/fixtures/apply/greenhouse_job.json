@@ -1,0 +1,308 @@
+{
+  "absolute_url": "https://job-boards.greenhouse.io/initech/jobs/4012345",
+  "id": 4012345,
+  "internal_job_id": 1012345,
+  "title": "Senior Software Engineer, Payments",
+  "updated_at": "2026-11-20T09:15:00-05:00",
+  "first_published": "2026-11-12T11:40:13-05:00",
+  "requisition_id": "REQ-2345",
+  "company_name": "Initech",
+  "location": {
+    "name": "New York, NY"
+  },
+  "departments": [
+    {
+      "id": 1,
+      "name": "Engineering"
+    }
+  ],
+  "content": "&lt;p&gt;Initech builds back-office software for mid-sized banks.&lt;/p&gt;&lt;h3&gt;What you&amp;rsquo;ll do&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Run the settlement pipeline&lt;/li&gt;&lt;li&gt;Own reconciliation&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The base salary range is $168,000&amp;mdash;$203,000 USD.&lt;/p&gt;",
+  "questions": [
+    {
+      "required": true,
+      "label": "First Name",
+      "description": null,
+      "fields": [
+        {
+          "name": "first_name",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "required": true,
+      "label": "Last Name",
+      "description": null,
+      "fields": [
+        {
+          "name": "last_name",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "required": true,
+      "label": "Email",
+      "description": null,
+      "fields": [
+        {
+          "name": "email",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "required": true,
+      "label": "Resume/CV",
+      "description": null,
+      "fields": [
+        {
+          "name": "resume",
+          "type": "input_file",
+          "values": []
+        },
+        {
+          "name": "resume_text",
+          "type": "textarea",
+          "values": []
+        }
+      ]
+    },
+    {
+      "required": false,
+      "label": "Cover Letter",
+      "description": null,
+      "fields": [
+        {
+          "name": "cover_letter",
+          "type": "input_file",
+          "values": []
+        },
+        {
+          "name": "cover_letter_text",
+          "type": "textarea",
+          "values": []
+        }
+      ]
+    },
+    {
+      "required": false,
+      "label": "LinkedIn Profile",
+      "description": null,
+      "fields": [
+        {
+          "name": "question_30012345",
+          "type": "input_text",
+          "values": []
+        }
+      ]
+    },
+    {
+      "required": true,
+      "label": "Why do you want to work on payments at Initech?",
+      "description": "&lt;p&gt;A few sentences is plenty.&lt;/p&gt;",
+      "fields": [
+        {
+          "name": "question_30012346",
+          "type": "textarea",
+          "values": []
+        }
+      ]
+    },
+    {
+      "required": true,
+      "label": "Are you legally authorized to work in the United States?",
+      "description": null,
+      "fields": [
+        {
+          "name": "question_30012347",
+          "type": "multi_value_single_select",
+          "values": [
+            {
+              "label": "Yes",
+              "value": 0
+            },
+            {
+              "label": "No",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "required": true,
+      "label": "Will you now or in the future require visa sponsorship?",
+      "description": null,
+      "fields": [
+        {
+          "name": "question_30012348",
+          "type": "multi_value_single_select",
+          "values": [
+            {
+              "label": "Yes",
+              "value": 0
+            },
+            {
+              "label": "No",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "required": false,
+      "label": "Which of these have you used in production?",
+      "description": null,
+      "fields": [
+        {
+          "name": "question_30012349[]",
+          "type": "multi_value_multi_select",
+          "values": [
+            {
+              "label": "Kafka",
+              "value": 1
+            },
+            {
+              "label": "PostgreSQL",
+              "value": 2
+            },
+            {
+              "label": "Go",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "required": true,
+      "label": "Do you use AI tools in your work? If so, how?",
+      "description": "&lt;p&gt;We read every answer. See our AI policy above.&lt;/p&gt;",
+      "fields": [
+        {
+          "name": "question_30012350",
+          "type": "textarea",
+          "values": []
+        }
+      ]
+    }
+  ],
+  "location_questions": [
+    {
+      "required": true,
+      "label": "Location (City)",
+      "description": null,
+      "fields": [
+        {
+          "name": "location",
+          "type": "input_text"
+        },
+        {
+          "name": "latitude",
+          "type": "input_hidden"
+        },
+        {
+          "name": "longitude",
+          "type": "input_hidden"
+        }
+      ]
+    }
+  ],
+  "compliance": [
+    {
+      "type": "eeoc",
+      "description": "&lt;p&gt;Initech is an equal opportunity employer.&lt;/p&gt;",
+      "questions": [
+        {
+          "required": false,
+          "label": "Gender",
+          "description": null,
+          "fields": [
+            {
+              "name": "gender",
+              "type": "multi_value_single_select",
+              "values": [
+                {
+                  "label": "Male",
+                  "value": 0
+                },
+                {
+                  "label": "Female",
+                  "value": 1
+                },
+                {
+                  "label": "Decline To Self Identify",
+                  "value": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "required": false,
+          "label": "Veteran Status",
+          "description": null,
+          "fields": [
+            {
+              "name": "veteran_status",
+              "type": "multi_value_single_select",
+              "values": [
+                {
+                  "label": "I am not a protected veteran",
+                  "value": 0
+                },
+                {
+                  "label": "I identify as one or more of the classifications of protected veteran",
+                  "value": 1
+                },
+                {
+                  "label": "I don't wish to answer",
+                  "value": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "demographic_questions": {
+    "header": "Voluntary self-identification",
+    "description": "&lt;p&gt;Answers are optional and kept apart from your application.&lt;/p&gt;",
+    "questions": [
+      {
+        "id": 4001,
+        "label": "How would you describe your gender identity?",
+        "required": false,
+        "type": "multi_value_multi_select",
+        "answer_options": [
+          {
+            "id": 1,
+            "label": "Woman",
+            "free_form": false
+          },
+          {
+            "id": 2,
+            "label": "Man",
+            "free_form": false
+          },
+          {
+            "id": 3,
+            "label": "Prefer to self-describe",
+            "free_form": true
+          },
+          {
+            "id": 4,
+            "label": "I don't wish to answer",
+            "free_form": false
+          }
+        ]
+      }
+    ]
+  }
+}

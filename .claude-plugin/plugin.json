@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "jobsearch",
+  "displayName": "Job Search",
+  "version": "0.1.0",
+  "description": "Find jobs on company job boards and LinkedIn, tailor your resume to each one, fill in applications in your browser, and keep every status up to date.",
+  "author": {
+    "name": "Grant Borgognoni",
+    "url": "https://github.com/grantborgognoni"
+  },
+  "homepage": "https://github.com/grantborgognoni/jobsearch",
+  "repository": "https://github.com/grantborgognoni/jobsearch",
+  "license": "MIT",
+  "keywords": [
+    "job-search",
+    "careers",
+    "applications",
+    "resume",
+    "tracker"
+  ],
+  "engines": {
+    "claude-code": ">=2.1.333"
+  },
+  "network": {
+    "hosts": [
+      "boards-api.greenhouse.io",
+      "api.lever.co",
+      "api.eu.lever.co",
+      "api.ashbyhq.com",
+      "api.github.com",
+      "*.myworkdayjobs.com"
+    ]
+  },
+  "icon": "./.claude-plugin/icon.png"
+}
