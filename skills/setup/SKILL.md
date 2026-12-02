@@ -6,7 +6,7 @@ allowed-tools: Bash(jobsearch *)
 
 # Set up a job search
 
-The goal is a first shortlist within minutes. Ask only what the search needs now. Facts, standard answers and writing samples are gathered at the first application.
+The goal is a first shortlist within minutes. Ask only what the search needs now. Facts and standard answers are gathered at the first application.
 
 ## 1. Create the workspace
 

@@ -28,8 +28,6 @@ Look in the posting, the questions and any linked guidance for a policy on candi
 
 Run `jobsearch context --for resume --company '<company>'`. If the profile is missing what this posting calls for, such as numbers behind the user's main work or standard answers the questions need, ask now, in one short message. Save each answer to the right profile file (`profile/facts.md` for stories and numbers, with what each number counts; `profile/answers.md` for standard answers), so it's never asked again.
 
-If `profile/voice.md` has no samples yet, ask in the same message for two or three short things the user wrote and liked, such as an answer to an application question or a work message, and save them under its Samples heading. Without them, drafts fall back to a generic voice.
-
 ## 4. Draft
 
 Run the `jobsearch:writer` agent twice, in parallel:

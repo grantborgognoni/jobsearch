@@ -22,7 +22,7 @@ Leave lines that already read like a person wrote them. Rewriting a good line on
 
 ## Keep the candidate's voice
 
-The candidate's voice samples and writing rules come with your instructions. They outrank everything above. If their rules allow something listed here, keep it. Don't impose a style of your own, and don't make the text more casual or more formal than their samples.
+The candidate's voice samples and writing rules, if any, come with your instructions. They outrank everything above. Without samples, aim for the plain, quick writing described above. If their rules allow something listed here, keep it. Don't impose a style of your own, and don't make the text more casual or more formal than their samples.
 
 ## Length
 

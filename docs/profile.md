@@ -81,7 +81,7 @@ Numbers here count as facts, so a salary in an answer traces to this file.
 
 ### voice.md
 
-Three headings: `## Samples` for things you wrote and liked, `## Approved wording` for phrases drafts can reuse as written, and `## Avoid` for words you never want in your name.
+Optional. Drafts read as plain, direct writing without it. Three headings: `## Samples` for things you wrote and liked, to match your tone, `## Approved wording` for phrases drafts can reuse as written, and `## Avoid` for words you never want in your name.
 
 ### rules.md
 

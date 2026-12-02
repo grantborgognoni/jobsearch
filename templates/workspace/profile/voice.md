@@ -1,5 +1,6 @@
 <!--
-How you write. Drafted answers and resume bullets match this voice.
+Optional. How you write. Drafted answers and resume bullets match this voice.
+Without it, they're written plainly and directly.
 
 - Samples: two or three things you wrote and liked, such as a short answer or a
   cover letter paragraph. Real ones teach more than polished ones.
