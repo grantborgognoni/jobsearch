@@ -6,12 +6,13 @@ transaction, so a failure leaves the database as it was.
 
 from __future__ import annotations
 
+import re
 import sqlite3
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from typing import TYPE_CHECKING, Any
 
-from jobsearch import model
+from jobsearch import model, pay
 from jobsearch.db import transaction
 from jobsearch.errors import JobsearchError
 
@@ -321,6 +322,203 @@ def add_note(
         if found.fetchone() is None:
             raise TrackerError(f"no application {application_id}")
         return _insert_event(conn, clock, occurred_on, application_id=application_id, note=note)
+
+
+# Fields `set` changes in place. Status isn't one: it moves only through status
+# events, so its history and its rules hold.
+BUILT_IN_FIELDS = ("fit", "fit_reason", "title", "location", "workplace", "pay", "pay_period")
+# Names a field of the user's own can't take, because `list --json` uses them.
+RESERVED_FIELDS = (
+    *BUILT_IN_FIELDS,
+    "status", "application_id", "id", "company", "found_on", "applied_on", "last_event_on",
+    "pay_min", "pay_max", "pay_currency", "url", "fields",
+)  # fmt: skip
+CUSTOM_FIELD_NAME = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
+CUSTOM_FIELD_MAX = 500
+
+
+@dataclass(frozen=True)
+class FieldChange:
+    key: str
+    before: str | None
+    after: str | None
+
+
+def parse_pay_range(text: str) -> tuple[int, int]:
+    """Read "200000-275000", "$200K - $275K" or a single figure as (min, max)."""
+    cleaned = text.replace("$", "").replace(",", "").replace(" ", "").lower()
+    parts = re.split(r"[-–—]|to", cleaned)
+    usage = f"pay {text!r}: give a yearly figure or range, like 200000-275000 or 200k-275k"
+    if not 1 <= len(parts) <= 2 or not all(parts):
+        raise TrackerError(usage)
+    figures = []
+    for part in parts:
+        match = re.fullmatch(r"(\d+(?:\.\d+)?)(k?)", part)
+        if not match:
+            raise TrackerError(usage)
+        figures.append(round(float(match.group(1)) * (1000 if match.group(2) else 1)))
+    low, high = figures[0], figures[-1]
+    if low <= 0 or low > high:
+        raise TrackerError(f"pay {text!r}: the range must be above 0 and run low to high")
+    return low, high
+
+
+def _pay_text(low: int | None, high: int | None, currency: str | None) -> str | None:
+    if low is None and high is None:
+        return None
+    figure = str(low) if high is None or low == high else f"{low}-{high}"
+    return f"{figure} {currency or ''}".strip()
+
+
+def _choice(name: str, value: str | None, choices: tuple[str, ...]) -> str | None:
+    value = value.lower() if value is not None else None
+    try:
+        model.check_choice(name, value, choices)
+    except ValueError as error:
+        raise TrackerError(str(error)) from None
+    return value
+
+
+def set_fields(
+    conn: sqlite3.Connection,
+    application_id: int,
+    changes: dict[str, str],
+    clock: Clock,
+    *,
+    currency: str,
+    occurred_on: str | None = None,
+    note: str | None = None,
+) -> list[FieldChange]:
+    """Change built-in fields or the user's own fields. An empty value clears one.
+
+    All changes land in one transaction, and each is written to the history as
+    a note, so an edit is never silent. `currency` is used for pay when the
+    role has none yet. Returns what changed; values that already matched are
+    left out.
+    """
+    if not changes:
+        raise TrackerError("give at least one field=value")
+    with transaction(conn):
+        row = conn.execute(
+            "SELECT a.role_id, a.fit, a.fit_reason, r.title, r.location, r.workplace,"
+            " r.pay_min, r.pay_max, r.pay_currency, r.pay_period"
+            " FROM applications a JOIN roles r ON r.id = a.role_id WHERE a.id = ?",
+            (application_id,),
+        ).fetchone()
+        if row is None:
+            raise TrackerError(f"no application {application_id}")
+        done = []
+        for key, raw in changes.items():
+            value = raw.strip() or None
+            change = _set_one(conn, dict(row), application_id, key, value, clock, currency)
+            if change.before != change.after:
+                done.append(change)
+        if done:
+            text = "Set " + "; ".join(
+                f"{c.key}: {c.before or '(none)'} -> {c.after or '(none)'}" for c in done
+            )
+            if note:
+                text += f". {note}"
+            _insert_event(conn, clock, occurred_on, application_id=application_id, note=text)
+        return done
+
+
+def _set_one(
+    conn: sqlite3.Connection,
+    row: dict[str, Any],
+    application_id: int,
+    key: str,
+    value: str | None,
+    clock: Clock,
+    currency: str,
+) -> FieldChange:
+    role_id = row["role_id"]
+    if key == "status":
+        raise TrackerError("change a status with set-status, so its history and rules hold")
+    if key in ("fit", "fit_reason"):
+        if key == "fit":
+            value = _choice("fit", value, model.FITS)
+        conn.execute(
+            f"UPDATE applications SET {key} = ?, updated_at = ? WHERE id = ?",
+            (value, clock.now, application_id),
+        )
+        return FieldChange(key, row[key], value)
+    if key == "title":
+        if value is None:
+            raise TrackerError("a role needs a title")
+        conn.execute(
+            "UPDATE roles SET title = ?, title_key = ? WHERE id = ?",
+            (value, model.title_key(value), role_id),
+        )
+        return FieldChange(key, row[key], value)
+    if key in ("location", "workplace"):
+        if key == "workplace":
+            value = _choice("workplace", value, model.WORKPLACES)
+        conn.execute(f"UPDATE roles SET {key} = ? WHERE id = ?", (value, role_id))
+        return FieldChange(key, row[key], value)
+    if key == "pay":
+        before = _pay_text(row["pay_min"], row["pay_max"], row["pay_currency"])
+        if value is None:
+            conn.execute(
+                "UPDATE roles SET pay_min = NULL, pay_max = NULL, pay_currency = NULL,"
+                " pay_period = NULL WHERE id = ?",
+                (role_id,),
+            )
+            return FieldChange(key, before, None)
+        low, high = parse_pay_range(value)
+        used = row["pay_currency"] or currency
+        conn.execute(
+            "UPDATE roles SET pay_min = ?, pay_max = ?, pay_currency = ?,"
+            " pay_period = coalesce(pay_period, 'year') WHERE id = ?",
+            (low, high, used, role_id),
+        )
+        return FieldChange(key, before, _pay_text(low, high, used))
+    if key == "pay_period":
+        value = _choice("pay_period", value, pay.PERIODS)
+        conn.execute("UPDATE roles SET pay_period = ? WHERE id = ?", (value, role_id))
+        return FieldChange(key, row[key], value)
+    return _set_custom(conn, application_id, key, value, clock)
+
+
+def _set_custom(
+    conn: sqlite3.Connection, application_id: int, key: str, value: str | None, clock: Clock
+) -> FieldChange:
+    if key in RESERVED_FIELDS or not CUSTOM_FIELD_NAME.match(key):
+        raise TrackerError(
+            f"can't set {key!r}. Built-in fields: {', '.join(BUILT_IN_FIELDS)}. "
+            "A field of your own needs a lowercase name of letters, digits and _, "
+            "such as referrer or contact_email."
+        )
+    if value is not None and len(value) > CUSTOM_FIELD_MAX:
+        raise TrackerError(f"{key} is over {CUSTOM_FIELD_MAX} characters; use a note instead")
+    found = conn.execute(
+        "SELECT value FROM application_fields WHERE application_id = ? AND key = ?",
+        (application_id, key),
+    ).fetchone()
+    before = found["value"] if found else None
+    if value is None:
+        conn.execute(
+            "DELETE FROM application_fields WHERE application_id = ? AND key = ?",
+            (application_id, key),
+        )
+    else:
+        conn.execute(
+            "INSERT INTO application_fields (application_id, key, value, updated_at)"
+            " VALUES (?, ?, ?, ?) ON CONFLICT (application_id, key)"
+            " DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at",
+            (application_id, key, value, clock.now),
+        )
+    return FieldChange(key, before, value)
+
+
+def custom_fields(conn: sqlite3.Connection) -> dict[int, dict[str, str]]:
+    """Every application's own fields, by application ID."""
+    found: dict[int, dict[str, str]] = {}
+    for row in conn.execute(
+        "SELECT application_id, key, value FROM application_fields ORDER BY application_id, key"
+    ):
+        found.setdefault(row["application_id"], {})[row["key"]] = row["value"]
+    return found
 
 
 def status_drift(conn: sqlite3.Connection) -> list[int]:

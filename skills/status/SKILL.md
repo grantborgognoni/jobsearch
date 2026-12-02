@@ -43,5 +43,6 @@ When the user says something happened, like "I got a screen at Initech" or "they
 1. Find the application with `jobsearch list --json`. Its `application_id` is the `<id>` below. If more than one could match, ask which.
 2. Use `jobsearch set-status <id> <status> --on <YYYY-MM-DD> --note '<short note>'` for a move between stages (screen, interview, offer, rejected, withdrawn, no_response). Use the date it happened, which the user may say ("last Tuesday"). Ask if it's unclear. Today's date is the default.
 3. Use `jobsearch note <id> '<what happened>'` for news that doesn't change the stage.
+4. Use `jobsearch set <id> field=value` to correct or fill in details: `fit`, `fit_reason`, `title`, `location`, `workplace`, `pay` (a yearly figure or range, like `pay=200000-275000`) and `pay_period`. Any other lowercase name, such as `referrer=<name>` or `contact_email=<address>`, is a field of the user's own, and `list --json` shows it under `fields`. An empty value, as in `referrer=`, clears a field. Each change is written to the history.
 
 If the CLI refuses a move as backward, the record may be wrong, or the user may have misspoken. Ask before correcting it with `--correct --note '<why>'`.

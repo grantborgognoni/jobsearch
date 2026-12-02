@@ -84,10 +84,50 @@ def cmd_note(args: argparse.Namespace) -> int:
     return 0
 
 
+def _field_pairs(pairs: list[str]) -> dict[str, str]:
+    changes: dict[str, str] = {}
+    for pair in pairs:
+        key, sep, value = pair.partition("=")
+        if not sep or not key.strip():
+            raise CommandError(f"{pair!r}: write each change as field=value, such as fit=strong")
+        changes[key.strip().lower()] = value
+    return changes
+
+
+def cmd_set(args: argparse.Namespace) -> int:
+    ws = find_workspace()
+    changes = _field_pairs(args.changes)
+    currency = prefs.load(ws.prefs_path).search.currency
+    with open_tracker(ws) as conn:
+        done = tracker.set_fields(
+            conn,
+            args.application,
+            changes,
+            tracker.Clock(),
+            currency=currency,
+            occurred_on=args.on,
+            note=args.note,
+        )
+    result = {"application_id": args.application, "changed": [asdict(c) for c in done]}
+    lines = [f"  {c.key}: {c.before or '(none)'} -> {c.after or '(none)'}" for c in done]
+    text = (
+        f"Application {args.application}:\n" + "\n".join(lines)
+        if lines
+        else f"Application {args.application}: nothing changed"
+    )
+    emit(result, args.json, text)
+    return 0
+
+
 def cmd_list(args: argparse.Namespace) -> int:
     ws = find_workspace()
     with open_tracker(ws) as conn:
-        rows = [{"application_id": r.pop("id"), **r} for r in tracker.applications(conn)]
+        own = tracker.custom_fields(conn)
+        rows = [
+            {"application_id": r["id"], **{k: v for k, v in r.items() if k != "id"},
+             "fields": own.get(r["id"], {})}
+            for r in tracker.applications(conn)
+        ]  # fmt: skip
     lines = [
         f"{r['application_id']:>4}  {r['status']:<11} {r['company']}: {r['title']}" for r in rows
     ]
@@ -133,6 +173,17 @@ def register(command) -> None:
     p.add_argument("application", type=int)
     p.add_argument("text")
     p.add_argument("--on", metavar="YYYY-MM-DD", help="when it happened (default: today)")
+
+    p = command("set", cmd_set, "Change an application's details, or a field of your own")
+    p.add_argument("application", type=int)
+    p.add_argument(
+        "changes",
+        nargs="+",
+        metavar="field=value",
+        help="fit, fit_reason, title, location, workplace, pay, pay_period, or a name of your"
+        " own such as referrer; an empty value clears it",
+    )
+    _date_flags(p)
 
     command("list", cmd_list, "List applications")
     command("status", cmd_status, "Show where every application stands and what needs doing")
