@@ -7,7 +7,7 @@ allowed-tools: Bash(jobsearch *)
 
 # Apply to a role
 
-The application goes out under the user's name, so two things matter more than speed: every fact is true, and the user decides what's submitted. You prepare and fill. They say when it goes.
+The application goes out under the user's name, so two things matter more than speed: every fact is true, and the user decides what's submitted.
 
 For several roles at once, do steps 1 to 6 for all of them first, show one review covering the batch, then fill the forms back to back.
 
@@ -27,6 +27,8 @@ Look in the posting, the questions and any linked guidance for a policy on candi
 ## 3. Fill the profile gaps this posting needs
 
 Run `jobsearch context --for resume --company '<company>'`. If the profile is missing what this posting calls for, such as numbers behind the user's main work or standard answers the questions need, ask now, in one short message. Save each answer to the right profile file (`profile/facts.md` for stories and numbers, with what each number counts; `profile/answers.md` for standard answers), so it's never asked again.
+
+If `profile/voice.md` has no samples yet, ask in the same message for two or three short things the user wrote and liked, such as an answer to an application question or a work message, and save them under its Samples heading. Without them, drafts fall back to a generic voice.
 
 ## 4. Draft
 
@@ -56,7 +58,7 @@ The packet is `resume.pdf` and `answers.md`. Show the user the resume PDF path a
 
 If `apply.form_filling` is off in `jobsearch prefs --json`, skip to step 9.
 
-Follow `${CLAUDE_SKILL_DIR}/form-filling.md`, read before the first form of the session. It covers checking the browser account, opening the form on each kind of site, filling each kind of field, and when to stop. What goes into the form:
+Read `${CLAUDE_SKILL_DIR}/form-filling.md` before the first form of the session, and follow it. What goes into the form:
 
 - What the packet says: answers from `answers.md` word for word, contact details and standard answers from the profile, and `resume.pdf` from the folder.
 - A question the packet doesn't cover: if it's factual, ask the user and save the answer to `profile/answers.md`. If it's open-ended, draft it with the writer and run step 5 on it. Never improvise an answer in the form.

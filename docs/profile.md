@@ -1,6 +1,6 @@
 # The profile
 
-Your profile is the personal layer every application is written from. It lives in `profile/` in your workspace, as five Markdown files you edit by hand. Your profile and rules win over the plugin's defaults.
+Every application is written from your profile. It lives in `profile/` in your workspace, as five Markdown files you edit by hand. Your profile and rules win over the plugin's defaults.
 
 | File | Holds |
 |---|---|

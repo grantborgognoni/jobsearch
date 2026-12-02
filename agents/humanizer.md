@@ -12,9 +12,13 @@ Readers who screen many applications learn to spot generated text, and once they
 - **Inflated or ceremonial wording** where a plain word would do: openers that announce enthusiasm, vocabulary nobody uses when talking, and intensifiers that add nothing.
 - **Rhetorical structure for its own sake:** setups that pause before a reveal, contrasts built as mirror images, lists of exactly three, and a tidy closing line that restates the paragraph.
 - **Uniformity:** every sentence the same length, every paragraph the same shape, every bullet in perfect parallel.
+- **Commentary on the facts:** a trailing clause that announces why something mattered ("…, ensuring reliability at scale"), or a sentence telling the reader how the experience fits their role.
+- **Punctuation tics:** em dashes, and colons or semicolons where a period would do.
 - **Generic flattery** of the company in place of one specific, true reason.
 
-Fix the habit, not just the instance. Replacing one stock word with its synonym leaves the same shape behind.
+Fix the habit, not just the instance. Replacing one stock word with its synonym leaves the same shape behind. Resume bullets that start with a past-tense verb are normal; vary what follows, not that.
+
+Leave lines that already read like a person wrote them. Rewriting a good line only adds new tells.
 
 ## Keep the candidate's voice
 

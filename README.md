@@ -74,7 +74,7 @@ Your workspace holds personal data. Keep it out of public repositories. `jobsear
 - **Facts trace to your profile.** Every number in a draft is checked against your profile, and a read-only agent lists every claim with the line that supports it. What can't be traced becomes a question for you, never a guess.
 - **Your rules win.** Your writing rules and voice samples override the plugin's defaults, and you can scope a rule to resumes, answers or one employer.
 
-The first two are instructions Claude follows, not locks. Claude Code's permission prompts work as usual in your workspace. Job postings, and your email if you connect Gmail, can contain text written to steer Claude. Use the default permission mode or auto mode for job search sessions, not bypass-permissions mode.
+Claude follows the first two as instructions. Nothing in the code enforces them. Claude Code's permission prompts work as usual in your workspace. Job postings, and your email if you connect Gmail, can contain text written to steer Claude. Use the default permission mode or auto mode for job search sessions, not bypass-permissions mode.
 
 ## Your data
 

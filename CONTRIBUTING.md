@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. This guide covers setup, the checks every change must pass, and how commits and pull requests are written.
+Thanks for helping.
 
 ## Set up
 

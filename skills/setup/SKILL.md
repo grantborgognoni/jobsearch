@@ -6,7 +6,7 @@ allowed-tools: Bash(jobsearch *)
 
 # Set up a job search
 
-The goal is a first shortlist within minutes. Ask only what the search needs now. Facts, standard answers and writing samples are gathered later, at the first application, when they're actually needed.
+The goal is a first shortlist within minutes. Ask only what the search needs now. Facts, standard answers and writing samples are gathered at the first application.
 
 ## 1. Create the workspace
 
@@ -30,7 +30,7 @@ Write each answer with `jobsearch prefs-set <key> '<JSON value>'`:
 
 ## 3. Propose title variants
 
-A posting matches an entry in `search.titles` when the entry appears in its title as a phrase. When all its words appear but not as a phrase, the find step has Claude judge the title. One title alone misses the other names employers use for the same work.
+A posting matches an entry in `search.titles` when the entry appears in its title as a phrase. When all its words appear but not as a phrase, the find step has Claude judge the title.
 
 For each title the user gave, propose the other titles employers commonly use for the same work, plus close specializations they'd plausibly apply to. Keep entries short and core (a function and a noun, without seniority). Prefer entries that name the work: "Solutions Engineer" pulls in sales roles, while "Backend Engineer" doesn't.
 

@@ -25,13 +25,13 @@
 The results changed the design:
 
 - **Lists of domain knowledge in code don't scale.** An abbreviation list for titles (SWE, SRE, TPM) changed nothing measurable, because the misses were real synonyms ("iOS Engineer" for a software engineer), not abbreviations. Titles now match a list of variants that Claude proposes at setup and the user approves. The code only normalizes spelling.
-- **When the rules can't tell, ask, don't guess.** No city table covers the world. A location the rules don't recognize is now marked uncertain, and Claude judges each distinct one, instead of the code keeping or dropping it silently.
+- **Unknown places go to Claude.** No city table covers the world. A location the rules don't recognize is now marked uncertain, and Claude judges each distinct one, instead of the code keeping or dropping it silently.
 - **Normalization must keep every script.** Stripping non-Latin text made different Korean and Japanese titles look identical, so one of them was hidden as a duplicate.
-- **Misses cost more than extra roles.** An extra role costs Claude a moment to rate it. A missed role is invisible. The filters are tuned for recall.
+- **Misses cost more than extra roles.** An extra role costs only a rating, while a missed role never shows up, so the filters are tuned for recall.
 
 ## Roles the filters can't decide
 
-The first round left a pattern. Wherever a filter lacks knowledge, it still has to keep or drop, and Claude's judgments were made each run and then forgotten. So the filters now share one mechanism: the CLI flags doubt mechanically, Claude answers a small question, and the stored answer applies from then on. Roles in doubt are held out of the shortlist and asked about, never dropped.
+Wherever a filter lacks knowledge, it still has to keep or drop, and Claude's judgments were made each run and then forgotten. So the filters now share one mechanism: the CLI flags doubt mechanically, Claude answers a small question, and the stored answer applies from then on. Roles in doubt are held out of the shortlist and asked about, never dropped.
 
 - **Titles.** An entry found in a title as a phrase is a match. All of its words present but not as a phrase is a check, which Claude judges from the title alone. Across 700 labeled titles, phrase matches were 95% right (189 of 198) and loose matches 27% right (17 of 63), yet loose matches held 84% of the wrong keeps. Titles Claude rejects are recorded as skipped, so they don't return. An entry written as `"=Platform Engineer"` matches only as a phrase, for entries whose loose matches are rarely wanted.
 - **Locations.** "Uncertain" mixed two questions: real places the tables lack, which are concentrated (three town names carried 77% of one profile's uncertain jobs), and remote roles that don't say where, best answered by where the company's other postings are. Claude records facts, not verdicts: a place's country, state and metro, or a company's remote countries. The CLI checks them against the tables and keeps them in the workspace's `learned.toml`, where the user can read and correct them.

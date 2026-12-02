@@ -28,7 +28,7 @@ Search the web for current postings that match the user's titles, on the job boa
 
 Use the user's location instead of `remote` when they want on-site or hybrid roles, and their industry or kind of company when they've named one. Keep to the user's three or four main titles.
 
-From the results, collect companies that aren't in `companies.skip` and look like real employers, not staffing agencies or job aggregators. Add up to about ten per run with `jobsearch add-company <job link>`, Workday links included. It confirms the board before adding it, and adding a company that is already known changes nothing, so a wrong guess costs nothing. When it refuses because a company of that name is tracked with another board, skip that one and mention it to the user; don't pass `--name`, which would move that company to the new board. Tell the user which companies you added, in one line, and that `companies.skip` keeps any of them out.
+From the results, collect companies that aren't in `companies.skip` and look like real employers, not staffing agencies or job aggregators. Add up to about ten per run with `jobsearch add-company <job link>`, Workday links included. It confirms the board before adding it, and adding a known company does nothing, so guessing is safe. When it refuses because a company of that name is tracked with another board, skip that one and mention it to the user; don't pass `--name`, which would move that company to the new board. Tell the user which companies you added, in one line, and that `companies.skip` keeps any of them out.
 
 ## 3. Search
 
@@ -58,13 +58,13 @@ Two lists aren't questions:
 
 ## 5. Rate fit
 
-Send the shortlist to the `jobsearch:fit-rater` agent, in batches of about 15. Give it the profile files (`profile/resume.md`, and `profile/facts.md` if it exists) and each role's `role_id` and `description_path`. Run batches in parallel. Rating in a separate agent keeps long postings out of this conversation, and the agent can only read files.
+Send the shortlist to the `jobsearch:fit-rater` agent, in batches of about 15. Give it the profile files (`profile/resume.md`, and `profile/facts.md` if it exists) and each role's `role_id` and `description_path`. Run batches in parallel.
 
 ## 6. Present
 
 Show the roles in three sections, strong, then good, then stretch. Within a section, list fresher postings first, then by pay. For each role, show the company, the title, pay (`pay_note`), location (`location_note`), how long ago it was posted, the fit reason and the link.
 
-Keep it scannable. A short table per section reads better than paragraphs. If there are many roles, show the strongest 15 and say how many more there are.
+Use a short table per section. If there are many roles, show the strongest 15 and say how many more there are.
 
 Then ask which to pursue. The user can pick roles to apply to, roles to pass on, and roles to decide later.
 

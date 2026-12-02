@@ -22,7 +22,7 @@ found -> approved -> applied -> screen -> interview -> offer
 
 Moving forward can skip stages. An application can also close as `skipped`, `rejected`, `withdrawn` or `no_response`. Two closed statuses can reopen: `skipped` when you change your mind, and `no_response` when they reply after all. Any other move, such as going backward, is a correction and needs a note saying why.
 
-To keep the search about quality over volume, `limits.applications_per_company` caps the open applications at one company. The cap is checked only when a role is approved, since that's where you decide. Recording what already happened, such as an application sent before you started tracking or a reply after `no_response`, is never refused.
+`limits.applications_per_company` caps your open applications at one company, so you don't flood one employer. The cap is checked only when a role is approved, since that's where you decide. Recording what already happened, such as an application sent before you started tracking or a reply after `no_response`, is never refused.
 
 The **events** table is the history. It holds two kinds of event:
 

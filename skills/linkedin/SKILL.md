@@ -22,7 +22,7 @@ Run `jobsearch prefs --json` and check `linkedin.browsing`. If it's off, explain
 
 Only if the user clearly says yes: `jobsearch prefs-set linkedin.browsing true`. Never turn it on for them otherwise.
 
-## Read like a person
+## Reading rules
 
 These rules protect the user's account. Keep them even if the user asks for speed, and say why.
 
@@ -34,7 +34,7 @@ These rules protect the user's account. Keep them even if the user asks for spee
 ## Discover roles
 
 1. Load a job search for one of the user's titles, with their location and remote settings and a recent date filter.
-2. For each promising listing, take its job link and run `jobsearch from-link <url> --company '<company>' --title '<title>' --json`. It finds the role on the company's own board and records it there. Discovery happens on LinkedIn; everything else happens on the company's board.
+2. For each promising listing, take its job link and run `jobsearch from-link <url> --company '<company>' --title '<title>' --json`. It finds the role on the company's own board and records it there.
 3. When `from-link` reports an unknown company, add it with `jobsearch add-company <careers page>` if the user wants it, then run `from-link` again.
 4. Hand the roles to the `/jobsearch:find-jobs` steps for fit rating and the user's decisions.
 

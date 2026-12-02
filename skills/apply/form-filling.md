@@ -1,7 +1,5 @@
 # Filling application forms in the browser
 
-What works, learned from filling real forms with Claude in Chrome. Read it before the first form of a session.
-
 ## Before the first form
 
 1. **Load the browser tools in one go**, including `tabs_context_mcp`, `tabs_create_mcp`, `navigate`, `get_page_text`, `find`, `computer`, `form_input`, `file_upload` and `tabs_close_mcp`.
