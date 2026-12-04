@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "jobsearch",
   "displayName": "Job Search",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Find jobs on company job boards and LinkedIn, tailor your resume to each one, fill in applications in your browser, and keep every status up to date.",
   "author": {
     "name": "Grant Borgognoni",
