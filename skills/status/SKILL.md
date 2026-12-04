@@ -15,6 +15,8 @@ allowed-tools: Bash(jobsearch *)
 3. Run `jobsearch status --json`.
 4. Summarize in a few lines. Lead with what needs the user: roles approved but not applied to, roles waiting for a decision, and anything that changed. Then list applications that have gone quiet or whose posting has closed. End with the counts by stage.
 
+When applications record how they were sent, `by_channel` and `by_resume` show, for each channel and each resume version, how many were sent and how many of those reached a screen (or later), were rejected, or are still waiting. A row whose value is `null` holds sent applications with nothing recorded. Mention the breakdown in one or two lines when the user asks how the search is going or what's working, such as "Hacker News emails: 2 of 5 reached a screen; company forms: 1 of 40". Small numbers say little, so say so rather than drawing conclusions from a handful.
+
 Suggest one or two next steps that follow from the state, such as applying to an approved role with `/jobsearch:apply <id>`, or deciding on found roles. Don't list every possible command.
 
 ## Check email for news

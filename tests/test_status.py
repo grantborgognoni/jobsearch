@@ -127,6 +127,83 @@ def test_render_shows_each_recent_status_change_or_note(conn, clock):
     ]
 
 
+def sent(conn, clock, title, channel=None, resume=None, *moves):
+    """An applied application with its channel and resume, moved through `moves`."""
+    app = add(conn, clock, title, status_="applied")
+    fields = {k: v for k, v in (("channel", channel), ("resume", resume)) if v}
+    if fields:
+        tracker.set_fields(conn, app, fields, clock, currency="USD")
+    for move in moves:
+        tracker.set_status(conn, app, move, clock)
+    return app
+
+
+def test_outcomes_by_channel_and_resume(conn, clock):
+    sent(conn, clock, "A", "hn_email", "base-1", "screen", "rejected")
+    sent(conn, clock, "B", "hn_email", "base-2", "interview")
+    sent(conn, clock, "C", "direct_email", "base-1", "rejected")
+    sent(conn, clock, "D", "direct_email", "base-1")
+    sent(conn, clock, "E", "direct_email", "base-1", "no_response")
+    sent(conn, clock, "F")
+    add(conn, clock, "Not sent", status_="approved")
+    result = status.build(conn, date(2026, 12, 1))
+    assert result.by_channel == [
+        {"channel": "direct_email", "sent": 3, "screen": 0, "rejected": 1, "waiting": 1},
+        {"channel": "hn_email", "sent": 2, "screen": 2, "rejected": 1, "waiting": 0},
+        {"channel": None, "sent": 1, "screen": 0, "rejected": 0, "waiting": 1},
+    ]
+    assert result.by_resume == [
+        {"resume": "base-1", "sent": 4, "screen": 1, "rejected": 2, "waiting": 1},
+        {"resume": "base-2", "sent": 1, "screen": 1, "rejected": 0, "waiting": 0},
+        {"resume": None, "sent": 1, "screen": 0, "rejected": 0, "waiting": 1},
+    ]
+    lines = status.render(result).splitlines()
+    assert lines[1:6] == [
+        "",
+        "By channel:",
+        "  direct_email  3 sent, 0 screen, 1 rejected, 1 waiting",
+        "  hn_email      2 sent, 2 screen (100%), 1 rejected, 0 waiting",
+        "  not recorded  1 sent, 0 screen, 0 rejected, 1 waiting",
+    ]
+    assert "By resume:" in lines
+
+
+def test_outcomes_count_applications_tracked_straight_as_closed(conn, clock):
+    role = tracker.record_posting(
+        conn, Posting(company="Globex", title="Old one", url="https://x.example.com/o",
+                      source="manual"), clock,
+    ).role_id  # fmt: skip
+    tracker.track(conn, role, clock, status="rejected")
+    add(conn, clock, "Withdrawn before applying", status_="withdrawn")
+    result = status.build(conn, date(2026, 12, 1))
+    assert result.by_channel == [
+        {"channel": None, "sent": 1, "screen": 0, "rejected": 1, "waiting": 0}
+    ]
+
+
+def test_a_screen_corrected_away_doesnt_count(conn, clock):
+    app = sent(conn, clock, "A", "company_form", None, "screen")
+    tracker.set_status(conn, app, "applied", clock, correction=True, note="wrong role")
+    assert status.build(conn, date(2026, 12, 1)).by_channel[0]["screen"] == 0
+
+
+def test_the_breakdown_is_left_out_until_something_is_recorded(conn, clock):
+    sent(conn, clock, "A")
+    result = status.build(conn, date(2026, 12, 1))
+    assert result.by_channel == [
+        {"channel": None, "sent": 1, "screen": 0, "rejected": 0, "waiting": 1}
+    ]
+    assert "By channel" not in status.render(result)
+
+
+def test_long_breakdowns_are_cut_short_in_text(conn, clock):
+    for n in range(status.OUTCOME_ROWS + 2):
+        sent(conn, clock, f"Role {n}", None, f"base-{n}")
+    result = status.build(conn, date(2026, 12, 1))
+    assert len(result.by_resume) == status.OUTCOME_ROWS + 2
+    assert "  ...and 2 more (see --json)" in status.render(result).splitlines()
+
+
 def test_status_and_prefs_set_commands(workspace, capsys):
     assert main(["prefs-set", "search.pay_floor", "180000"]) == 0
     assert main(["prefs-set", "search.titles", '["Software Engineer"]']) == 0
