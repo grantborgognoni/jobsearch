@@ -1,0 +1,35 @@
+{
+ "hits": [
+  {
+   "objectID": "900002",
+   "author": "whoishiring",
+   "created_at": "2026-12-01T16:01:40Z",
+   "created_at_i": 1796140900,
+   "title": "Ask HN: Who wants to be hired? (December 2026)"
+  },
+  {
+   "objectID": "900001",
+   "author": "whoishiring",
+   "created_at": "2026-12-01T16:01:40Z",
+   "created_at_i": 1796140900,
+   "title": "Ask HN: Who is hiring? (December 2026)"
+  },
+  {
+   "objectID": "800001",
+   "author": "whoishiring",
+   "created_at": "2026-11-02T16:01:37Z",
+   "created_at_i": 1793635297,
+   "title": "Ask HN: Who is hiring? (November 2026)"
+  },
+  {
+   "objectID": "800003",
+   "author": "someone_else",
+   "created_at": "2026-12-02T09:00:00Z",
+   "created_at_i": 1796202000,
+   "title": "Ask HN: Who is hiring? (fake)"
+  }
+ ],
+ "hitsPerPage": 10,
+ "nbHits": 4,
+ "page": 0
+}

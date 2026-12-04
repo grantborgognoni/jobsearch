@@ -23,7 +23,7 @@ from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from jobsearch import filters, learned, location, model, pay, tracker
+from jobsearch import filters, hn, learned, location, model, pay, tracker
 from jobsearch.boards import ADAPTERS
 from jobsearch.boards.base import Job
 from jobsearch.errors import JobsearchError
@@ -93,6 +93,9 @@ class Report:
     # Roles held back until the questions about them are answered. A role's
     # location and pay are asked about once its title is settled.
     pending: int = 0
+    # The Hacker News thread read, when `sources.hacker_news` is on: its
+    # title, link, how many posts it has and how many gave a role.
+    hacker_news: dict | None = None
 
 
 def sources(
@@ -192,6 +195,25 @@ def _fetch_paged(
     return found, any(job.extra.get("bot_check") for job in found)
 
 
+def _hacker_news(client: HttpClient, prefs: Prefs, report: Report) -> list[Job]:
+    """Roles from the newest "Who is hiring?" thread. Its postings are never
+    closed: each month's thread replaces the last, and a post stays up after
+    the role is filled."""
+    if not prefs.search.titles:
+        report.errors.append(
+            f"{hn.TITLE}: set search.titles first. Posts there are free text, so only "
+            "roles with titles you want are picked out."
+        )
+        return []
+    try:
+        read = hn.fetch(client, prefs.search.titles, prefs.search.exclude_title_words)
+    except Exception as error:  # the thread's failure shouldn't stop the boards
+        report.errors.append(f"{hn.TITLE}: {error}")
+        return []
+    report.hacker_news = read.summary()
+    return read.jobs
+
+
 def find(
     conn: sqlite3.Connection,
     root: Path,
@@ -204,9 +226,8 @@ def find(
 ) -> Report:
     """Search every board, filter the jobs, and record the ones kept."""
     report = Report()
-    to_search, report.unknown_targets = sources(
-        prefs, tracker.board_companies(conn), seed, list(only)
-    )
+    only = list(only)
+    to_search, report.unknown_targets = sources(prefs, tracker.board_companies(conn), seed, only)
     report.searched = len(to_search)
     paged = [s for s in to_search if ADAPTERS[s.board].paged]
     whole = [s for s in to_search if not ADAPTERS[s.board].paged]
@@ -253,6 +274,9 @@ def find(
                 conn, source.board, source.token, {j.external_id for j in found}, clock
             )
         jobs.extend(found)
+    # Naming companies searches just them.
+    if prefs.sources.hacker_news and not only:
+        jobs.extend(_hacker_news(client, prefs, report))
     report.jobs_seen = len(jobs)
 
     facts = learned.load(root)

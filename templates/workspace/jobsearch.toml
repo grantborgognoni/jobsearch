@@ -60,6 +60,13 @@ skip = []
 # `jobsearch add-company` are always searched.
 use_seed_list = true
 
+[sources]
+# Also read the newest "Ask HN: Who is hiring?" thread on Hacker News, where
+# mostly small companies post roles each month. Posts there are free text, so
+# only roles whose titles match yours are picked out, and many ask you to email
+# the poster. Off unless you turn it on.
+hacker_news = false
+
 [limits]
 # Open applications at one company at a time.
 applications_per_company = 2

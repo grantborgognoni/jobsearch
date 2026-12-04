@@ -56,6 +56,8 @@ The packet is `resume.pdf` and `answers.md`. Show the user the resume PDF path a
 
 If `apply.form_filling` is off in `jobsearch prefs --json`, skip to step 9.
 
+A role found on Hacker News, whose link is on `news.ycombinator.com`, has no form there. Read the post for how to apply. When it gives an email address, the user sends the email themselves, so skip to step 9; the channel will be `hn_email`. When it links to the company's job board, add the company with `jobsearch add-company <link>` and apply on the board's form as usual.
+
 Read `${CLAUDE_SKILL_DIR}/form-filling.md` before the first form of the session, and follow it. What goes into the form:
 
 - What the packet says: answers from `answers.md` word for word, contact details and standard answers from the profile, and `resume.pdf` from the folder.

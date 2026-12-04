@@ -138,6 +138,12 @@ def _render(report: finder.Report, shortlist: list[finder.Shortlisted], rejudge:
             lines.append(
                 f"{report.pending} more are held back until the questions below are answered."
             )
+        if report.hacker_news:
+            thread = report.hacker_news
+            lines.append(
+                f"Also read {thread['thread']}: {thread['posts']} posts, "
+                f"{thread['roles']} with a title you want."
+            )
     for item in shortlist:
         lines.append(f"  role {item.role_id:>4}  {item.company}: {item.title}")
         lines.append(f"             {item.pay_note}; {item.location_note}")

@@ -62,7 +62,7 @@ Your workspace holds personal data. Keep it out of public repositories. `jobsear
 | Command | What happens |
 |---|---|
 | `/jobsearch:setup` | Asks where you can work, your pay floor and the titles you want, proposes the other titles employers use for that work, imports your resume, and shows a first shortlist |
-| `/jobsearch:find-jobs` | Searches the Greenhouse, Lever and Ashby boards of a few hundred tech companies, plus any company you add on those boards or Workday, and finds more on the web when results run thin. Filters by title, location and pay, and rates each new role's fit as strong, good or stretch with a one-line reason |
+| `/jobsearch:find-jobs` | Searches the Greenhouse, Lever and Ashby boards of a few hundred tech companies, plus any company you add on those boards or Workday, and finds more on the web when results run thin. Can also read Hacker News' monthly "Who is hiring?" thread, if you turn it on. Filters by title, location and pay, and rates each new role's fit as strong, good or stretch with a one-line reason |
 | `/jobsearch:apply` | Tailors a one-page resume to the role and answers the posting's questions, with every fact checked against your profile. Then fills in the company's application form in your browser, shows you what it entered, and submits it when you say so |
 | `/jobsearch:status` | Shows where every application stands, what needs you next, and what's gone quiet. Reads employers' replies in Gmail, if you connect it, and records news you tell it ("I got a screen at Initech") |
 | `/jobsearch:linkedin` | Moves a pasted LinkedIn job link onto the company's own board. With browsing turned on, reads LinkedIn job searches and your applied list in your own browser, read-only |
@@ -82,6 +82,7 @@ Your profile, tracker and application files stay in your workspace. The plugin's
 
 - **Anthropic**, when Claude reads your files, as in any Claude Code session.
 - **Job boards** (Greenhouse, Lever, Ashby and Workday), which receive requests for their public job listings. Requests name the plugin in their user agent.
+- **Hacker News Search by Algolia**, if you turn on `sources.hacker_news`: requests for the newest "Who is hiring?" thread. They carry nothing about you.
 - **Your web search provider**, when `/jobsearch:find-jobs` looks for more companies: your titles and location.
 - **Company websites** you add with `jobsearch add-company`, which receive a request for the careers page.
 - **Employers' application sites**, which receive what Claude enters and submits there for you.

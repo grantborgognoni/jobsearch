@@ -58,6 +58,14 @@ class Companies:
 
 
 @dataclass(frozen=True)
+class Sources:
+    # Also read the newest "Ask HN: Who is hiring?" thread on Hacker News.
+    # Off by default: its posts are free text from strangers, not a company's
+    # own board, and reading it sends requests to one more service.
+    hacker_news: bool = False
+
+
+@dataclass(frozen=True)
 class Limits:
     applications_per_company: int = 2
 
@@ -83,6 +91,7 @@ class Prefs:
     search: Search = field(default_factory=Search)
     location: Location = field(default_factory=Location)
     companies: Companies = field(default_factory=Companies)
+    sources: Sources = field(default_factory=Sources)
     limits: Limits = field(default_factory=Limits)
     linkedin: LinkedIn = field(default_factory=LinkedIn)
     apply: Apply = field(default_factory=Apply)

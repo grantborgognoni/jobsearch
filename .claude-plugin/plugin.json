@@ -28,6 +28,7 @@
       "api.eu.lever.co",
       "api.ashbyhq.com",
       "api.github.com",
+      "hn.algolia.com",
       "*.myworkdayjobs.com"
     ]
   },
