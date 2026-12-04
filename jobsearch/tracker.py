@@ -326,7 +326,14 @@ def add_note(
 
 # Fields `set` changes in place. Status isn't one: it moves only through status
 # events, so its history and its rules hold.
-BUILT_IN_FIELDS = ("fit", "fit_reason", "title", "location", "workplace", "pay", "pay_period")
+BUILT_IN_FIELDS = (
+    "fit", "fit_reason", "title", "location", "workplace", "pay", "pay_period",
+    *("channel", "resume"),
+)  # fmt: skip
+# Built-in fields kept with the user's own fields, in `application_fields`:
+# how the application was sent, and which version of the resume went with it.
+# They started as fields of the user's own, so values set that way still count.
+SENT_WITH = ("channel", "resume")
 # Names a field of the user's own can't take, because `list --json` uses them.
 RESERVED_FIELDS = (
     *BUILT_IN_FIELDS,
@@ -377,6 +384,15 @@ def _choice(name: str, value: str | None, choices: tuple[str, ...]) -> str | Non
     except ValueError as error:
         raise TrackerError(str(error)) from None
     return value
+
+
+def normalize_channel(value: str) -> str:
+    """A channel as stored: lowercase, with spaces and hyphens as underscores.
+
+    Raises `TrackerError` for anything outside `model.CHANNELS`.
+    """
+    cleaned = re.sub(r"[\s-]+", "_", value.strip().lower())
+    return _choice("channel", cleaned, model.CHANNELS)
 
 
 def set_fields(
@@ -477,6 +493,10 @@ def _set_one(
         value = _choice("pay_period", value, pay.PERIODS)
         conn.execute("UPDATE roles SET pay_period = ? WHERE id = ?", (value, role_id))
         return FieldChange(key, row[key], value)
+    if key == "channel" and value is not None:
+        value = normalize_channel(value)
+    if key in SENT_WITH:
+        return _store_field(conn, application_id, key, value, clock)
     return _set_custom(conn, application_id, key, value, clock)
 
 
@@ -489,6 +509,12 @@ def _set_custom(
             "A field of your own needs a lowercase name of letters, digits and _, "
             "such as referrer or contact_email."
         )
+    return _store_field(conn, application_id, key, value, clock)
+
+
+def _store_field(
+    conn: sqlite3.Connection, application_id: int, key: str, value: str | None, clock: Clock
+) -> FieldChange:
     if value is not None and len(value) > CUSTOM_FIELD_MAX:
         raise TrackerError(f"{key} is over {CUSTOM_FIELD_MAX} characters; use a note instead")
     found = conn.execute(

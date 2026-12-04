@@ -405,3 +405,22 @@ def test_command_checks_the_workspace_stylesheet_too(workspace, monkeypatch, cap
     (workspace.root / "resume.md").write_text("# A\n")
     assert main(["render-resume", "resume.md", "--out", "r.pdf"]) == 1
     assert "contains </style" in capsys.readouterr().err
+
+
+def test_the_version_changes_only_with_the_content():
+    text = "# Avery Quinn\n\n- Grew the dashboard to 12,480 users\n"
+    name = resume.version(text)
+    assert name.startswith("base-") and len(name) == len("base-") + 8
+    padded = "<!-- a note -->\n" + text.replace("\n", "  \r\n") + "\n\n"
+    assert resume.version(padded) == name
+    assert resume.version(text.replace("12,480", "12,481")) != name
+
+
+def test_resume_version_reads_the_profile_resume(workspace, capsys):
+    path = workspace.profile_dir / "resume.md"
+    path.write_text("# Avery Quinn\n", encoding="utf-8")
+    assert main(["resume-version", "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data == {"resume": resume.version("# Avery Quinn\n"), "source": str(path)}
+    assert main(["resume-version", str(workspace.root / "nope.md")]) == 1
+    assert "doesn't exist" in capsys.readouterr().err

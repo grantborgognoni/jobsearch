@@ -13,6 +13,7 @@ library only.
 
 from __future__ import annotations
 
+import hashlib
 import html
 import os
 import re
@@ -275,6 +276,20 @@ def print_pdf(
         raise PrintError(
             f"{browser} exited with {result.returncode} and wrote no PDF. " + " ".join(detail)
         )
+
+
+def version(text: str) -> str:
+    """A short name for a base resume's content, such as `base-1a2b3c4d`.
+
+    Applications record it as `resume`, so outcomes can be compared by the
+    resume they were tailored from. Each application's tailored copy differs,
+    so its own hash would put every application in a group of one. Comments
+    and whitespace at line ends don't count, so the version changes only when
+    the resume does.
+    """
+    lines = [line.rstrip() for line in _COMMENT.sub("", text).splitlines()]
+    content = "\n".join(lines).strip("\n")
+    return "base-" + hashlib.sha256(content.encode("utf-8")).hexdigest()[:8]
 
 
 _PAGE = re.compile(rb"/Type\s*/Page(?![A-Za-z])")

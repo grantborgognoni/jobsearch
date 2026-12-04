@@ -123,11 +123,14 @@ def cmd_list(args: argparse.Namespace) -> int:
     ws = find_workspace()
     with open_tracker(ws) as conn:
         own = tracker.custom_fields(conn)
-        rows = [
-            {"application_id": r["id"], **{k: v for k, v in r.items() if k != "id"},
-             "fields": own.get(r["id"], {})}
-            for r in tracker.applications(conn)
-        ]  # fmt: skip
+        rows = []
+        for r in tracker.applications(conn):
+            fields = dict(own.get(r["id"], {}))
+            sent_with = {key: fields.pop(key, None) for key in tracker.SENT_WITH}
+            rows.append(
+                {"application_id": r["id"], **{k: v for k, v in r.items() if k != "id"},
+                 **sent_with, "fields": fields}
+            )  # fmt: skip
     lines = [
         f"{r['application_id']:>4}  {r['status']:<11} {r['company']}: {r['title']}" for r in rows
     ]
@@ -180,8 +183,9 @@ def register(command) -> None:
         "changes",
         nargs="+",
         metavar="field=value",
-        help="fit, fit_reason, title, location, workplace, pay, pay_period, or a name of your"
-        " own such as referrer; an empty value clears it",
+        help="fit, fit_reason, title, location, workplace, pay, pay_period, channel (how it"
+        f" was sent: {', '.join(model.CHANNELS)}), resume (the resume version sent), or a name"
+        " of your own such as referrer; an empty value clears it",
     )
     _date_flags(p)
 

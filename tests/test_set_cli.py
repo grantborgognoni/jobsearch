@@ -70,6 +70,44 @@ def test_fields_of_your_own_show_in_list_and_clear_when_empty(workspace, capsys)
     assert listed(capsys)["fields"] == {"contact_email": "jane@initech.example"}
 
 
+def test_channel_and_resume_are_built_in_and_shown_on_their_own(workspace, capsys):
+    app = track_one(capsys)
+    main(["set", str(app), "channel=Direct Email", "resume=base-1a2b3c4d", "referrer=Jane"])
+    capsys.readouterr()
+    row = listed(capsys)
+    assert (row["channel"], row["resume"]) == ("direct_email", "base-1a2b3c4d")
+    assert row["fields"] == {"referrer": "Jane"}
+    assert notes(workspace) == [
+        "Set channel: (none) -> direct_email; resume: (none) -> base-1a2b3c4d; "
+        "referrer: (none) -> Jane"
+    ]
+
+
+def test_channel_spellings_are_normalized(workspace, capsys):
+    app = track_one(capsys)
+    main(["set", str(app), "channel=linkedin-easy-apply"])
+    capsys.readouterr()
+    assert listed(capsys)["channel"] == "linkedin_easy_apply"
+
+
+def test_channel_and_resume_set_as_fields_of_your_own_still_count(workspace, capsys):
+    """Values stored before channel and resume were built in read the same way."""
+    app = track_one(capsys)
+    conn = sqlite3.connect(workspace.db_path)
+    with conn:
+        conn.executemany(
+            "INSERT INTO application_fields (application_id, key, value, updated_at)"
+            " VALUES (?, ?, ?, '2026-11-30T00:00:00+00:00')",
+            [(app, "channel", "hn_email"), (app, "resume", "base-2026-11-30")],
+        )
+    conn.close()
+    row = listed(capsys)
+    assert (row["channel"], row["resume"], row["fields"]) == ("hn_email", "base-2026-11-30", {})
+    main(["set", str(app), "channel="])
+    capsys.readouterr()
+    assert listed(capsys)["channel"] is None
+
+
 @pytest.mark.parametrize(
     ("change", "message"),
     [
@@ -80,6 +118,8 @@ def test_fields_of_your_own_show_in_list_and_clear_when_empty(workspace, capsys)
         ("title=", "needs a title"),
         ("company=Globex", "can't set 'company'"),
         ("Bad Name=x", "can't set"),
+        ("channel=carrier_pigeon", "channel must be one of"),
+        ("resume=" + "x" * 501, "over 500 characters"),
         ("fit", "field=value"),
     ],
 )

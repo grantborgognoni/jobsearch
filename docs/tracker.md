@@ -31,6 +31,15 @@ The **events** table is the history. It holds two kinds of event:
 
 Events are append-only. A mistake is fixed by recording a new event, not by editing an old one. `jobsearch doctor` reports any application whose status doesn't match its latest status event.
 
+## Details and fields of your own
+
+`jobsearch set <id> field=value` changes an application's details: its fit, title, location, workplace and pay. Two more record how the application went out, so `jobsearch status` can compare what gets replies:
+
+- `channel`: how it was sent. One of `company_form` (the company's own form or job board), `direct_email` (an email to someone at the company), `hn_email` (an email to a poster in Hacker News' "Who is hiring?" thread), `agency_inbound` (an agency recruiter who reached out first), `referral`, `linkedin_easy_apply` and `other`. Spellings such as `Direct Email` or `direct-email` are stored as `direct_email`; anything else is refused.
+- `resume`: the version of the base resume, `profile/resume.md`, that the application's resume was tailored from. `jobsearch resume-version` names it from a hash of the file's content, such as `base-1a2b3c4d`, so it changes only when the resume does. Any other label, such as `base-2026-11-30`, works too.
+
+Any other lowercase name, such as `referrer`, is a field of your own. Channel, resume and your own fields are stored in the `application_fields` table, so a channel or resume recorded as a field of your own before they were built in still counts. `jobsearch list --json` shows `channel` and `resume` with each application, and your own fields under `fields`. An empty value clears a field, and every change is written to the history as a note.
+
 ## Dates
 
 Columns ending in `_at` are UTC timestamps the CLI records. Columns ending in `_on` are local calendar dates: the day something happened, as you would say it. `jobsearch status` counts business days between `_on` dates to find applications that have gone quiet.

@@ -134,6 +134,17 @@ def cmd_render_resume(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_resume_version(args: argparse.Namespace) -> int:
+    source = Path(args.resume) if args.resume else find_workspace().profile_dir / "resume.md"
+    try:
+        text = source.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        raise CommandError(f"{source} doesn't exist") from None
+    name = resume.version(text)
+    emit({"resume": name, "source": str(source)}, args.json, name)
+    return 0
+
+
 def register(command) -> None:
     p = command(
         "context",
@@ -174,3 +185,10 @@ def register(command) -> None:
         "--css",
         help="a stylesheet to use instead of the plugin's (default: profile/resume.css, if any)",
     )
+
+    p = command(
+        "resume-version",
+        cmd_resume_version,
+        "Name the base resume's version, to record with each application as resume=<version>",
+    )
+    p.add_argument("resume", nargs="?", help="the base resume (default: profile/resume.md)")

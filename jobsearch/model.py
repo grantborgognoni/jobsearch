@@ -15,6 +15,14 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 BOARDS = ("greenhouse", "lever", "ashby", "workday")
 FITS = ("strong", "good", "stretch")
 WORKPLACES = ("remote", "hybrid", "onsite")
+# How an application was sent, recorded as its `channel` so outcomes can be
+# compared by channel. `hn_email` is an email to a poster in Hacker News'
+# monthly "Who is hiring?" thread; `agency_inbound` is a recruiter at an agency
+# who reached out first.
+CHANNELS = (
+    "company_form", "direct_email", "hn_email", "agency_inbound", "referral",
+    "linkedin_easy_apply", "other",
+)  # fmt: skip
 
 # The path an application normally takes. Moving forward may skip stages,
 # for example from applied straight to interview.

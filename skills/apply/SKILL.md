@@ -48,7 +48,7 @@ Gather everything untraced or partial into one short list of questions for the u
 
 ## 6. Polish and review the packet
 
-Run the `jobsearch:humanizer` agent on `answers.md` and on the summary and bullets of `resume.md`, with the user's voice samples and rules from the context. Then render the resume with `jobsearch render-resume <folder>/resume.md --out <folder>/resume.pdf`. If it reports more than one page, tighten the bullets that answer the posting least, and render again.
+Run the `jobsearch:humanizer` agent on `answers.md` and on the summary and bullets of `resume.md`, with the user's voice samples and rules from the context. Then render the resume with `jobsearch render-resume <folder>/resume.md --out <folder>/resume.pdf`. If it reports more than one page, tighten the bullets that answer the posting least, and render again. Run `jobsearch resume-version` and keep what it prints, such as `base-1a2b3c4d`: it names the version of `profile/resume.md` this resume was tailored from, and is recorded with the application once it's sent.
 
 The packet is `resume.pdf` and `answers.md`. Show the user the resume PDF path and the main changes from `changes.md`, each question with its answer, and the AI-policy note, if any. Make the edits they ask for, and re-run step 5 on anything that changed.
 
@@ -72,8 +72,18 @@ Show the user what you entered: each field and its value, what you ticked and wh
 
 Press Submit only when the user's own message tells you to submit this application, by naming it, as in "submit the Initech one" or "submit all three". Approval of the packet, or a general "go ahead" before the form was filled, isn't enough. If anything on the form changed after you showed it, show it again first.
 
-After submitting, read the confirmation page. Record the application with `jobsearch set-status <id> applied` only once the page confirms it went through. If you can't tell, say so and let the user check.
+After submitting, read the confirmation page. Record the application with `jobsearch set-status <id> applied` only once the page confirms it went through. If you can't tell, say so and let the user check. Then record how it was sent and with which resume, so `/jobsearch:status` can show what gets replies: `jobsearch set <id> channel=company_form resume=<version>`, with the version from step 6.
 
 ## 9. When the user submits it themselves
 
-If form filling is off, the form can't be filled, the role takes only LinkedIn's Easy Apply, or the user prefers to submit it, tell them where the packet is. When the form couldn't be filled, record why with `jobsearch note <id> '<what blocked the form>'`. When they say they've submitted it, record it with `jobsearch set-status <id> applied`, using the date they applied.
+If form filling is off, the form can't be filled, the role takes only LinkedIn's Easy Apply, or the user prefers to submit it, tell them where the packet is. When the form couldn't be filled, record why with `jobsearch note <id> '<what blocked the form>'`. When they say they've submitted it, record it with `jobsearch set-status <id> applied`, using the date they applied. Then record how they sent it with `jobsearch set <id> channel=<channel> resume=<version>`. The channel is one of:
+
+- `company_form`: the company's own application form or job board
+- `direct_email`: an email to someone at the company, such as a hiring manager or the address in the posting
+- `hn_email`: an email to the person who posted the role in Hacker News' "Who is hiring?" thread. Roles found there usually give an address to write to.
+- `agency_inbound`: a recruiter at an agency who reached out first
+- `referral`: someone at the company passed it on
+- `linkedin_easy_apply`: LinkedIn's Easy Apply
+- `other`: anything else
+
+If it isn't clear which, ask. Record `resume` only when they sent the packet's resume; if they sent a different file, ask which version it was or leave it out.
