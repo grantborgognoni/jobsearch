@@ -2,7 +2,7 @@
 # and has no runtime dependencies; ruff, pytest and mutmut are development tools.
 
 [dependency-groups]
-dev = ["ruff==0.17.6", "pytest==9.2.0", "mutmut==3.9.0"]
+dev = ["ruff==0.17.6", "pytest==9.2.0", "mutmut==3.10.0"]
 
 [tool.ruff]
 line-length = 100
